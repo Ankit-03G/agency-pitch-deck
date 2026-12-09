@@ -407,6 +407,185 @@ em{font-style:normal;color:var(--pink)}
 .trend{margin-top:12px}
 .also{margin-top:26px}
 
+/* ===== v3: motion-graphic panels ===== */
+.mg{position:relative;background:#0b0b0d;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.mg .bar{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1.5px solid var(--line);background:#111114;z-index:3}
+.mg .bar .dot{width:11px;height:11px;border-radius:50%;background:#2c2c33}
+.mg .bar span{font:500 14px 'JetBrains Mono',monospace;color:var(--mute);margin-left:10px;letter-spacing:.04em}
+.mg .bar .lv{margin-left:auto;font:500 13px 'JetBrains Mono',monospace;color:var(--hf);font-style:normal}
+
+/* tracking */
+.s-comp .pane .txt{padding:24px 30px 18px}
+.s-comp .pane h3{font-size:36px}
+.mg.trk{flex:1;margin:0 20px 20px}
+.trk .srch{position:absolute;top:56px;left:20px;right:20px;height:52px;border:1.5px solid rgba(255,61,139,.55);border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#141418}
+.trk .srch svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.2}
+.trk .typed{display:inline-block;overflow:hidden;white-space:nowrap;font-size:24px;font-weight:600;max-width:0;animation:tType 14s infinite}
+.trk .caret{width:2px;height:26px;background:var(--pink);animation:blink 1s steps(2) infinite}
+.trk .cnt{margin-left:auto;font:500 14px 'JetBrains Mono',monospace;color:var(--mute);font-style:normal}
+.trk .brand{position:absolute;top:120px;left:20px;right:20px;height:52px;display:flex;align-items:center;gap:14px;opacity:0;animation:tBrand 14s infinite}
+.trk .brand img{width:44px;height:44px;border-radius:50%}
+.trk .brand b{display:block;font-size:22px}.trk .brand span{font-size:16px;color:var(--mute)}
+.trk .an{margin-left:auto;font:600 16px 'DM Sans',sans-serif;border:1.5px solid var(--pink);color:var(--pink);background:transparent;border-radius:999px;padding:10px 18px;animation:tBtn 14s infinite}
+.trk .grid{position:absolute;top:186px;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.trk .g{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);opacity:0;animation:tGrid 14s infinite}
+.trk .g img{width:100%;height:100%;object-fit:cover;display:block}
+.trk .g span{position:absolute;left:8px;bottom:8px;font:500 12px 'JetBrains Mono',monospace;background:rgba(7,7,8,.82);border-radius:6px;padding:4px 7px;color:var(--text)}
+.trk .g:first-child span{background:var(--hf);color:#070708}
+.trk .g:nth-child(2){animation-delay:.12s}.trk .g:nth-child(3){animation-delay:.24s}.trk .g:nth-child(4){animation-delay:.36s}.trk .g:nth-child(5){animation-delay:.48s}.trk .g:nth-child(6){animation-delay:.6s}
+.trk .insight{position:absolute;right:20px;bottom:20px;width:500px;background:rgba(20,20,24,.96);border:1.5px solid var(--pink);border-radius:18px;padding:20px 22px;box-shadow:0 30px 60px rgba(0,0,0,.6);opacity:0;animation:tIns 14s infinite}
+.trk .insight .mono{font-size:14px;color:var(--pink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:12px}
+.trk .insight p{display:flex;gap:12px;font-size:19px;line-height:1.35;margin-top:10px;color:var(--text);opacity:0;animation:tInsP 14s infinite}
+.trk .insight p b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pink);color:#070708;font-size:15px;display:grid;place-items:center}
+.trk .insight p:nth-of-type(2){animation-delay:.4s}.trk .insight p:nth-of-type(3){animation-delay:.8s}
+.s-comp .pane .shot.cmp{margin:0 20px;border:1.5px solid var(--line);border-radius:16px}
+.s-comp .pane .cap{padding:12px 24px 16px;font-size:15px;color:var(--mute);margin:0}
+@keyframes blink{50%{opacity:0}}
+@keyframes tType{0%{max-width:0;animation-timing-function:steps(9,end)}13%{max-width:9.5ch}93%{max-width:9.5ch}100%{max-width:0}}
+@keyframes tBrand{0%,15%{opacity:0;transform:translateY(10px)}19%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes tGrid{0%,19%{opacity:0;transform:translateY(18px) scale(.96)}24%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes tBtn{0%,40%{background:transparent;color:var(--pink);transform:none}42%{transform:scale(.92)}45%,93%{background:var(--pink);color:#070708;transform:none}100%{background:transparent;color:var(--pink)}}
+@keyframes tIns{0%,46%{opacity:0;transform:translateX(40px)}50%,93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes tInsP{0%,49%{opacity:0;transform:translateY(8px)}53%,93%{opacity:1;transform:none}100%{opacity:0}}
+
+/* editor */
+.s-claude .steps{width:420px;gap:40px}
+.s-claude .steps div{grid-template-columns:80px 1fr}
+.mg.ed{position:absolute;left:470px;top:0;right:0;bottom:0}
+.ed .side{position:absolute;left:0;top:40px;width:390px;bottom:236px;border-right:1.5px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ed .side .mono{font-size:13px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.ed .side p{font-size:17px;line-height:1.35;padding:11px 15px;border-radius:14px;max-width:310px;opacity:0}
+.ed .side .u{align-self:flex-end;background:var(--pink);color:#070708;font-weight:500}
+.ed .side .a{align-self:flex-start;background:var(--panel2);border:1.5px solid var(--line)}
+.ed .c1{animation:eC1 12s infinite}.ed .r1{animation:eR1 12s infinite}.ed .c2{animation:eC2 12s infinite}.ed .r2{animation:eR2 12s infinite}
+.ed .view{position:absolute;left:390px;right:0;top:40px;bottom:236px;background:#050506;display:grid;place-items:center}
+.ed .ph{position:relative;width:182px;height:324px;border-radius:12px;border-width:1.5px}
+.ed .ph .cap{position:absolute;left:8px;right:8px;bottom:26px;text-align:center;font-size:15px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);line-height:1.3}
+.ed .ph .cap b{padding:0 4px;border-radius:4px;animation:eCapB 12s infinite}
+.ed .tl{position:absolute;left:0;right:0;bottom:0;height:236px;border-top:1.5px solid var(--line);background:#0e0e11}
+.ed .ruler{position:absolute;left:110px;right:20px;top:10px;display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:#5d5d66}
+.ed .trk{position:absolute;left:0;right:0}
+.ed .trk small{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 12px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ed .trk .clips{position:absolute;left:110px;right:20px;top:0;bottom:0}
+.ed .trk.v{top:38px;height:66px}.ed .trk.c{top:114px;height:26px}.ed .trk.m{top:150px;height:30px}.ed .trk.s{top:190px;height:24px}
+.ed .k{position:absolute;top:0;bottom:0;border-radius:8px;overflow:hidden;border:2px solid #1f1f25;background:#222}
+.ed .k img{height:100%;width:100%;object-fit:cover;display:block}
+.ed .k1{left:0;width:24%}.ed .k2{left:24%;width:30%;animation:eK2 12s infinite}.ed .k3{left:54%;width:23%;animation:eK3 12s infinite}.ed .k4{left:77%;width:23%;animation:eK4 12s infinite}
+.ed .trk.c .clips{display:flex;gap:6px}
+.ed .trk.c i{flex:1;border-radius:6px;background:#2a2a31}
+.ed .trk.c i.hl{animation:eHL 12s infinite}
+.ed .wave{position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(155,123,242,.9) 0 3px,rgba(155,123,242,.35) 3px 6px);opacity:.75}
+.ed .trk.s i{position:absolute;top:0;bottom:0;width:3.5%;border-radius:5px;background:#e8b64a}
+.ed .pin{position:absolute;left:calc(110px + 33%);top:28px;display:flex;align-items:center;gap:8px;z-index:4;opacity:0;animation:ePin 12s infinite}
+.ed .pin b{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#070708;display:grid;place-items:center;font-size:15px;box-shadow:0 0 0 5px rgba(255,61,139,.25)}
+.ed .pin span{background:#fff;color:#070708;font-size:15px;font-weight:600;padding:6px 12px;border-radius:10px}
+.ed .play{position:absolute;top:28px;bottom:10px;width:2px;background:var(--pink);left:110px;animation:ePlay 12s linear infinite;z-index:3}
+.ed .play::before{content:"";position:absolute;top:-6px;left:-6px;border:7px solid transparent;border-top-color:var(--pink)}
+@keyframes eC1{0%,8%{opacity:0;transform:translateY(8px)}11%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eR1{0%,22%{opacity:0;transform:translateY(8px)}25%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eC2{0%,44%{opacity:0;transform:translateY(8px)}47%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes eR2{0%,57%{opacity:0;transform:translateY(8px)}60%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ePin{0%,7%{opacity:0;transform:scale(.6)}10%,30%{opacity:1;transform:none}34%,100%{opacity:0}}
+@keyframes eK2{0%,8%{width:30%;border-color:#1f1f25}10%,24%{width:30%;border-color:var(--pink)}29%,94%{width:24%;border-color:#1f1f25}100%{width:30%}}
+@keyframes eK3{0%,24%{left:54%}29%,94%{left:48%}100%{left:54%}}
+@keyframes eK4{0%,24%{left:77%}29%,94%{left:71%}100%{left:77%}}
+@keyframes eHL{0%,59%{background:#2a2a31}62%,94%{background:var(--pink)}100%{background:#2a2a31}}
+@keyframes eCapB{0%,59%{color:#fff;background:transparent}62%,94%{color:#070708;background:var(--pink);text-shadow:none}100%{color:#fff;background:transparent}}
+@keyframes ePlay{0%{left:110px}100%{left:calc(100% - 20px)}}
+/* start v3 */
+.pshot{position:absolute;left:0;top:0;width:1150px;border-radius:22px;overflow:hidden;border:1.5px solid var(--line);box-shadow:0 40px 80px rgba(0,0,0,.55);background:#000}
+.pshot img{display:block;width:100%}
+.pshot .mono{position:absolute;right:16px;top:14px;font-size:14px;color:var(--hf);background:rgba(7,7,8,.8);padding:6px 12px;border-radius:999px}
+.on .pshot{animation:rise .6s ease both}
+.s-start .ticks{top:572px}
+.s-start .how{width:520px}
+.s-start .url{left:auto;right:0;top:500px;font-size:64px}
+/* price v3 */
+.s-price3 .hd h2{font-size:84px}
+.spot{position:absolute;left:96px;top:262px;display:flex;align-items:baseline;gap:22px;z-index:5}
+.spot b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:230px;line-height:.9;color:var(--pink);text-shadow:0 0 80px rgba(255,61,139,.45)}
+.spot span{font-family:'Anton',Impact,sans-serif;font-size:110px;text-transform:uppercase;line-height:.9}
+.spot small{font-size:22px;color:var(--mute);max-width:220px;line-height:1.35;align-self:flex-end;margin-bottom:12px}
+.on .spot b{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
+.s-price3 .body{top:500px}
+.s-price3 .tbl{position:absolute;left:0;top:0;width:1150px}
+.s-price3 .tr{padding:11px 0;font-size:24px}
+.s-price3 .tr em{font-size:36px}
+.s-price3 .tr:last-of-type{background:none}
+.s-price3 .tr.s25{background:linear-gradient(90deg,rgba(255,61,139,.14),transparent)}
+.s-price3 .tr.s25 span::after{content:"Most used";margin-left:12px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#070708;background:var(--pink);padding:3px 8px;border-radius:6px;vertical-align:middle}
+.s-price3 .tr.s25:not(:nth-child(2)) span::after{display:none}
+.s-price3 .unit{font-size:16px;color:#6e6e7a;margin-top:10px}
+.s-price3 .scale{position:absolute;right:96px;top:150px;bottom:120px;aspect-ratio:9/16;z-index:6}
+/* workflows v3 */
+.wrow.w6{grid-template-columns:repeat(6,1fr);gap:22px}
+.wrow.w6 .vc{height:470px}
+.wrow.w6 .w>span{font-size:26px}
+.more{margin-top:30px;font-size:24px;color:var(--mute)}
+.more b{color:var(--pink);margin-right:16px;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.1em;text-transform:uppercase}
+.s-prod .feat .card h3{font-size:42px}.s-prod .feat .card p{font-size:26px}
+.spot{top:300px}.s-price3 .body{top:545px}.spot b{font-size:200px}.spot span{font-size:96px}
+/* about v3 */
+.s-about .left{width:500px}
+.s-about .inst{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:34px}
+.s-about .lg{background:var(--paper);border-radius:20px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.s-about .lg img{height:140px;width:auto}
+.s-about .lg span{font-size:22px;font-weight:700;color:#141418}
+.s-about .lg.wide{height:150px}.s-about .lg.wide img{height:auto;width:360px}
+.s-about .wall{left:570px}
+.s-about .tile{height:118px}
+.s-about .tile img.ic{width:60px;height:60px}
+.tiles.i6{grid-template-columns:repeat(6,1fr)}
+.tiles.i5{grid-template-columns:repeat(5,1fr)}
+.tile.w2{grid-column:span 2}.tile.w3{grid-column:span 3}
+.s-about .grp+.tiles{margin-bottom:28px}
+.s-price3 .tr{grid-template-columns:1fr 240px 240px 170px}
+.s-price3 .tbl{width:1120px}
+/* proof v3: rolling spotlight */
+.cases.c4{grid-template-columns:repeat(4,1fr);gap:30px}
+.c4 .cs{padding:16px;border-radius:28px;border:2px solid transparent;transition:none}
+.c4 .cs .ad{height:420px}
+.c4 .cs .bl{height:30px;width:auto;align-self:flex-start;margin-top:22px;filter:invert(1) brightness(1.6)}
+.c4 .cs .mono{font-size:20px;color:var(--text);letter-spacing:.12em;text-transform:uppercase}
+.c4 .cs b{font-size:80px}
+.on .c4 .cs{animation:rise .55s ease both,spot 10s 1s infinite backwards}
+.on .c4 .cs:nth-child(2){animation-delay:.07s,3.5s}
+.on .c4 .cs:nth-child(3){animation-delay:.14s,6s}
+.on .c4 .cs:nth-child(4){animation-delay:.21s,8.5s}
+@keyframes spot{0%{opacity:.4;transform:scale(.97);border-color:transparent;background:transparent}
+ 3%,22%{opacity:1;transform:scale(1.03);border-color:var(--pink);background:rgba(255,61,139,.08);box-shadow:0 30px 80px rgba(255,61,139,.18)}
+ 25%,100%{opacity:.4;transform:scale(.97);border-color:transparent;background:transparent;box-shadow:none}}
+/* speed v3: velocity + testimonials */
+.s-speed2 .par{position:absolute;left:0;top:0;width:340px;display:flex;flex-direction:column;gap:22px}
+.s-speed2 .par .card{height:304px;display:flex;flex-direction:column}
+.s-speed2 .par .card b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:140px;line-height:1;margin-top:8px}
+.s-speed2 .par .o b{color:var(--pink)}.s-speed2 .par .h b{color:var(--hf)}.s-speed2 .par .h .k{color:var(--mute)}
+.s-speed2 .par .card p{margin-top:auto;font-size:22px}
+.tq{position:absolute;left:380px;right:0;top:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px}
+.q{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:26px 30px;position:relative;overflow:hidden}
+.q .who{display:flex;align-items:center;gap:16px}
+.q .who img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:#fff}
+.q .who img.sq{object-fit:contain;padding:6px}
+.q .who b{display:block;font-size:24px}.q .who span{font-size:18px;color:var(--mute)}
+.q .qt{font-size:25px;line-height:1.45;color:#ececf2;margin-top:20px;font-style:italic}
+.q .qn{display:flex;align-items:baseline;gap:18px;margin-top:18px;font-family:'Anton',Impact,sans-serif}
+.q .b4{font-size:64px;color:#5a5a66;line-height:1}.q .ar{font-size:42px;color:var(--pink)}.q .af{font-size:84px;color:var(--pink);line-height:1}
+.q .ql{font-size:20px;color:var(--mute);margin-top:4px}
+.q.tm{padding-right:210px}
+.q.tm .vc{position:absolute;right:18px;top:18px;bottom:18px;width:170px;border-radius:16px}
+.q.tm .vc .snd{font-size:11px;padding:4px 8px}
+.q.tm .rk{display:inline-block;margin-top:16px;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#070708;background:var(--pink);padding:5px 10px;border-radius:6px}
+.on .q{animation:rise .55s ease both}.on .q:nth-child(2){animation-delay:.08s}.on .q:nth-child(3){animation-delay:.16s}.on .q:nth-child(4){animation-delay:.24s}
+/* cover v3 */
+.s-cover .a1{left:1100px;top:210px;width:330px;height:586px;transform:rotate(-6deg)}
+.s-cover .a2{left:1350px;top:150px;width:350px;height:622px}
+.s-cover .a4{position:absolute;left:1290px;top:690px;width:540px;height:304px;transform:rotate(3deg);z-index:4}
+.s-cover .a4 .tag{left:14px;bottom:14px}
+.s-cover .a1 .tag{top:auto;bottom:16px}
+.s-price3 .scale{aspect-ratio:auto;width:440px;height:782px;top:170px;bottom:auto;border-radius:26px}
+.s-price3 .scale{top:-385px;right:0;width:428px;height:760px}
+
 #lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #lb.on{display:flex}#lb video{max-width:92vw;max-height:86vh;border-radius:12px;background:#000}
 #lb .x{font:12px 'JetBrains Mono',monospace;color:#888;letter-spacing:.08em}
@@ -420,30 +599,24 @@ em{font-style:normal;color:var(--pink)}
   <div class="lockup"><img class="od" src="assets/logos/od-white.png" alt="OpenDirector"></div>
   <span class="kick">AI video studio for agencies</span>
   <h1>Create and edit<br>AI videos at<br><em>a fraction of the cost.</em></h1>
-  <p class="sub">Every top model, end-to-end workflows and editing inside Claude, in one product. <b>The Higgsfield alternative</b> for teams that ship video at volume.</p>
+  <p class="sub">Every top model. Every ad format. Editing inside Claude. <b>The Higgsfield alternative</b> for agencies.</p>
 </div>
-<div class="ad vc a1"><video data-src="https://storage.googleapis.com/surgegrowth-media/videos/fb_1797044171709100.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Kannada</span><span class="snd">▶ Sound</span></div>
-<div class="ad vc a3"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/7fc85eb91ec0477b90d4061c98daad48/ref_cheerio_ugc.mp4" muted loop playsinline preload="none"></video><span class="tag" style="left:auto;right:16px"><b>Cheerio</b> UGC</span><span class="snd">▶ Sound</span></div>
+<div class="ad vc a1"><video data-src="assets/ads/nothing_is_real.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Reel remake</b> first try</span></div>
 <div class="ad vc a2"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Hindi</span><span class="snd">▶ Sound</span></div>
+<div class="ad vc a4"><video data-src="assets/ads/Desert_Beauty_Eyewa.mp4" poster="assets/ads/Desert_Beauty_Eyewa.jpg" muted loop playsinline preload="none"></video><span class="tag"><b>eyewa</b> Desert Beauty</span></div>
 <div class="foot"><span class="mono num"><b>01</b> / 10</span><div class="bar"><i style="width:10.0%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
 
 <section data-i="1" class="s-about"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Who we are</span><h2>Built by engineers. <em>Trusted by brands.</em></h2></div></div>
 <div class="body">
  <div class="left">
-  <div class="facts">
-   <div><b>IIT KGP × IIT B</b><span>A team of AI filmmakers and engineers</span></div>
-   <div><b>South Park Commons</b><span>Backed by the SF founder community</span></div>
+  <p class="grp">Built by alumni of</p>
+  <div class="inst">
+   <div class="lg"><img src="assets/logos/iitkgp.png" alt="IIT Kharagpur"><span>IIT Kharagpur</span></div>
+   <div class="lg"><img src="assets/logos/iitb.png" alt="IIT Bombay"><span>IIT Bombay</span></div>
   </div>
-  <div class="quote">
-   <div class="qh"><img src="assets/logos/srimandir.png" alt="Sri Mandir"><div><b>Abhishek Kushwaha</b><span>Senior Video Editor, Sri Mandir</span></div></div>
-   <div class="qn"><span class="b4">20</span><span class="ar">→</span><span class="af">45–60</span></div>
-   <p class="ql">videos per editor, per week</p>
-  </div>
-  <div class="quote q2">
-   <div class="qh"><img src="assets/logos/mysivi.png" alt="MySivi"><div><b>Devesh</b><span>Creative Director, MySivi</span></div></div>
-   <p class="qt">“The competitor cloning flow has been a game changer. We refresh our winning creatives and remake competitor ads in a fraction of the time.”</p>
-  </div>
+  <p class="grp">Backed by</p>
+  <div class="lg wide"><img src="assets/logos/spc.png" alt="South Park Commons"></div>
  </div>
  <div class="wall">
   <p class="grp">India</p>
@@ -458,71 +631,63 @@ em{font-style:normal;color:var(--pink)}
 <div class="tile"><img class="ic" src="assets/logos/lokal.png" alt="Lokal"><span>Lokal</span></div>
 <div class="tile"><img class="ic" src="assets/logos/verticaltv.png" alt="VerticalTV"><span>VerticalTV</span></div>
 <div class="tile"><img class="ic" src="assets/logos/crafto.png" alt="Crafto"><span>Crafto</span></div>
-<div class="tile w2"><img class="wm big" src="assets/logos/redcliffe.png" alt="Redcliffe Labs"></div>
+<div class="tile w2"><img class="wm big" src="assets/logos/oziva-dark.png" alt="OZiva"></div>
+<div class="tile w3"><img class="wm big" src="assets/logos/cheerio.png" alt="Cheerio AI" style="max-width:300px"></div>
+<div class="tile w3"><img class="wm big" src="assets/logos/redcliffe.png" alt="Redcliffe Labs"></div>
   </div>
   <p class="grp">International</p>
-  <div class="tiles i4">
+  <div class="tiles i5">
    <div class="tile"><img class="wm" src="assets/logos/hul.png" alt="HUL" style="max-height:66px"><span>Hindustan Unilever</span></div>
    <div class="tile"><img class="wm" src="assets/logos/pg.svg" alt="P&amp;G" style="max-height:70px"></div>
+   <div class="tile"><img class="wm" src="assets/logos/eyewa.png" alt="eyewa" style="max-width:170px"></div>
    <div class="tile"><img class="wm" src="assets/logos/cargobutler.png" alt="Cargo Butler" style="max-height:84px"></div>
-   <div class="tile"><img class="wm" src="assets/logos/dbakeraid.png" alt="D'BakerAid" style="max-width:220px"></div>
+   <div class="tile"><img class="wm" src="assets/logos/dbakeraid.png" alt="D'BakerAid" style="max-width:200px"></div>
   </div>
  </div>
 </div>
 <div class="foot"><span class="mono num"><b>02</b> / 10</span><div class="bar"><i style="width:20.0%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
 
 <section data-i="2" class="s-proof"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
-<div class="hd"><div><span class="kick">Brands shipping on OpenDirector</span><h2>A week of production, <em>in a day.</em></h2></div><p class="side">Every ad here was made on OpenDirector.</p></div>
-<div class="body"><div class="cases">
- <div class="cs"><div class="ad"><img src="assets/cheerio-ai.jpg" alt=""></div><span class="mono">Cheerio AI</span><b>₹240</b><p>per lead from an OpenDirector ad, half the account average</p></div>
- <div class="cs"><div class="ad vc"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><span class="mono">Sri Mandir</span><b>~100</b><p>finished videos a day, under $2 each</p></div>
- <div class="cs"><div class="ad"><img src="assets/mysivi_howareyou.jpg" alt=""></div><span class="mono">MySivi</span><b>200 → 800</b><p>videos a month with the same team</p></div>
- <div class="cs"><div class="ad"><img src="assets/cb_h01.jpg" alt=""></div><span class="mono">Cargo Butler</span><b>1 day</b><p>for 6 ads and 4 rounds of changes</p></div>
- <div class="cs"><div class="ad"><img src="assets/dba_f01.jpg" alt=""></div><span class="mono">D'BakerAid</span><b>1 day</b><p>for 4 finished ads from 498 raw clips</p></div>
+<div class="hd"><div><span class="kick">Brands shipping on OpenDirector</span><h2>A week of production, <em>in a day.</em></h2></div></div>
+<div class="body"><div class="cases c4">
+ <div class="cs"><div class="ad"><img src="assets/cheerio-ai.jpg" alt=""></div><img class="bl" src="assets/logos/cheerio.png" alt="Cheerio AI"><b>₹240</b><p>per lead, half the account average</p></div>
+ <div class="cs"><div class="ad vc"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><span class="mono">Sri Mandir</span><b>~100</b><p>finished videos a day</p></div>
+ <div class="cs"><div class="ad"><img src="assets/mysivi_howareyou.jpg" alt=""></div><span class="mono">MySivi</span><b>200 → 800</b><p>videos a month, same team</p></div>
+ <div class="cs"><div class="ad vc"><video data-src="https://storage.googleapis.com/surgegrowth-media/hyperframes/214515f7581f4b88ae16229f6034cb15/output.mp4" poster="assets/ads/oziva.jpg" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><img class="bl" src="assets/logos/oziva.png" alt="OZiva" style="filter:none;height:34px"><b>0 shoots</b><p>product ads, no studio, no crew</p></div>
 </div></div>
 <div class="foot"><span class="mono num"><b>03</b> / 10</span><div class="bar"><i style="width:30.0%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
 
-<section data-i="3" class="s-price2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
-<div class="hd"><div><span class="kick">Pricing vs Higgsfield</span><h2>Same models. <em>20–74% less.</em></h2></div></div>
+<section data-i="3" class="s-price3"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="glow" style="left:-150px;top:180px;width:900px;height:500px;background:rgba(255,61,139,.18)"></div>
+<div class="hd"><div><span class="kick">Pricing vs Higgsfield</span><h2>Same models.</h2></div></div>
+<div class="spot"><b>20–74%</b><span>less</span><small>for the exact same model and output</small></div>
 <div class="body">
  <div class="tbl">
   <div class="tr th"><span>Model</span><span>OpenDirector</span><span><img class="hflogo" src="assets/logos/higgsfield.png" alt="">Higgsfield</span><span>You save</span></div>
+  <div class="tr s25"><span>Seedance 2.5 · 4K</span><b>$1.005</b><i>$1.372</i><em>27%</em></div>
+  <div class="tr s25"><span>Seedance 2.5 · 1080p</span><b>$0.626</b><i>$0.784</i><em>20%</em></div>
+  <div class="tr s25"><span>Seedance 2.5 · 720p</span><b>$0.254</b><i>$0.343</i><em>26%</em></div>
   <div class="tr"><span>Seedance 2.0 · 480p</span><b>$0.077</b><i>$0.294</i><em>74%</em></div>
-  <div class="tr"><span>GPT Image 2 · 2K high</span><b>$0.220</b><i>$0.417</i><em>47%</em></div>
-  <div class="tr"><span>Seedance 2.0 · 720p</span><b>$0.167</b><i>$0.294</i><em>43%</em></div>
-  <div class="tr"><span>Gemini Omni Flash 1.2 · 1080p</span><b>$0.104</b><i>$0.159</i><em>35%</em></div>
-  <div class="tr"><span>Seedream 5.0 Pro · 2K</span><b>$0.100</b><i>$0.147</i><em>32%</em></div>
-  <div class="tr"><span>Seedance 2.5 · 720p</span><b>$0.254</b><i>$0.343</i><em>26%</em></div>
-  <div class="tr"><span>Seedance 2.5 · 1080p</span><b>$0.626</b><i>$0.784</i><em>20%</em></div>
-  <p class="unit">Video: price per second of output. Image: price per image.</p>
+  <div class="tr"><span>GPT Image 2 · 2K</span><b>$0.220</b><i>$0.417</i><em>47%</em></div>
+  <div class="tr"><span>Gemini Omni Flash · 1080p</span><b>$0.104</b><i>$0.159</i><em>35%</em></div>
+  <p class="unit">Video: per second. Image: per image. Higgsfield Plus plan, read 19 Nov 2026.</p>
  </div>
- <div class="agency">
-  <span class="mono">For agencies · 100 ads a month</span>
-  <h3>Same client fee.<br><em>Bigger margin.</em></h3>
-  <div class="m od"><span>OpenDirector</span><b>$1,878</b></div>
-  <div class="m hf"><span>Higgsfield</span><b>$2,352</b></div>
-  <p class="calc">100 ads of 30 s each on Seedance 2.5 at 1080p.</p>
-  <div class="keep"><b>$474</b><span>a month stays with you, and unused credits never expire</span></div>
- </div>
- <p class="src">Higgsfield: credits each model's page on higgsfield.ai charges, read 19 Nov 2026, at its Plus plan's 4.9¢ a credit. OpenDirector: live rates on opendirector.co/pricing. Savings rounded.</p>
+ <div class="scale vc"><video data-src="assets/ads/scale_9x16.mp4" poster="assets/ads/scale_9x16.jpg" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div>
 </div>
 <div class="foot"><span class="mono num"><b>04</b> / 10</span><div class="bar"><i style="width:40.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="4" class="s-speed"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
-<div class="hd"><div><span class="kick">Velocity</span><h2>No queue. <em>Unlimited parallel generations.</em></h2></div></div>
+<section data-i="4" class="s-speed2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Velocity</span><h2>No queue. <em>Ship in a day.</em></h2></div></div>
 <div class="body">
  <div class="par">
-  <div class="card o"><span class="k">OpenDirector</span><b>∞</b><p>generations running at once</p></div>
-  <div class="card h"><span class="k">Higgsfield</span><b>3</b><p>at a time, the rest wait in line</p></div>
+  <div class="card o"><span class="k">OpenDirector</span><b>∞</b><p>generations at once</p></div>
+  <div class="card h"><span class="k">Higgsfield</span><b>3</b><p>at a time, the rest wait</p></div>
  </div>
- <div class="models">
-  <span class="mono">Every top model, one plan</span>
-  <div class="mcols">
-   <div><small>Video</small><i>Seedance 2.5</i><i>Seedance 2.0 · Fast · Mini</i><i>Veo 3.1 · Veo 3.1 Fast</i><i>Kling 3.0 · Motion Control</i><i>Gemini Omni Flash</i><i>FLUX 3</i></div>
-   <div><small>Image</small><i>GPT Image 2 · 2.5</i><i>Nano Banana 2.1</i><i>Seedream 5.0 Pro</i><i>Gemini 3.1 Flash Image</i><i>Ideogram 4.5</i></div>
-   <div><small>Audio</small><i>ElevenLabs TTS v4</i><i>Gemini Flash TTS</i><i>Music &amp; sound effects</i></div>
-  </div>
-  <p class="nb">New models land in your plan. No new subscription, always the cheapest price.</p>
+ <div class="tq">
+  <div class="q"><div class="who"><img src="assets/logos/srimandir.png" alt=""><div><b>Abhishek Kushwaha</b><span>Senior Video Editor, Sri Mandir</span></div></div><div class="qn"><span class="b4">20</span><span class="ar">→</span><span class="af">45–60</span></div><p class="ql">videos per editor, per week</p></div>
+  <div class="q"><div class="who"><img src="assets/logos/mysivi.png" alt=""><div><b>Devesh Kundwani</b><span>Creative Director, MySivi</span></div></div><p class="qt">“Competitor tracking and cloning has been a game changer. We refresh winning creatives and remake competitor ads, and our editors focus on content, not repetitive work.”</p></div>
+  <div class="q tm"><div class="who"><img src="assets/logos/truemeds.png" alt=""><div><b>TrueMeds</b><span>Raksha Bandhan campaign</span></div></div><p class="qt">A festive story ad for a pharmacy app, made end to end on OpenDirector.</p><span class="rk">Raksha Bandhan</span><div class="vc"><video data-src="assets/ads/truemeds_rakhi.mp4" poster="assets/ads/truemeds_rakhi.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div></div>
+  <div class="q"><div class="who"><img src="assets/logos/cargobutler.png" alt="" class="sq"><div><b>Jesse Chow</b><span>Cargo Butler &amp; D'BakerAid</span></div></div><p class="qt">“Editing has been super fast. What took my editor a week now gets done in a day.”</p></div>
  </div>
 </div>
 <div class="foot"><span class="mono num"><b>05</b> / 10</span><div class="bar"><i style="width:50.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
@@ -532,41 +697,60 @@ em{font-style:normal;color:var(--pink)}
 <div class="hd"><div><span class="kick">The product</span><h2>From idea to finished ad, <em>in one place.</em></h2></div></div>
 <div class="body">
  <div class="feat">
-  <div class="card"><span class="k">01 · Create</span><h3>Every format</h3><p>Video, image, voice, music and sound effects, from a prompt or a first frame.</p></div>
-  <div class="card"><span class="k">02 · Stay consistent</span><h3>Same face, every shot</h3><p>Character, product and location sheets hold the face, outfit and product across shots.</p></div>
-  <div class="card"><span class="k">03 · Storyboard</span><h3>See it before you pay</h3><p>Every shot as a still before you spend a single credit on video.</p></div>
-  <div class="card"><span class="k">04 · Edit</span><h3>A real timeline</h3><p>Regenerate one shot, merge scenes, add transitions, music and SFX.</p></div>
+  <div class="card"><span class="k">01 · Create</span><h3>Every format</h3><p>Video, image, voice, music, SFX.</p></div>
+  <div class="card"><span class="k">02 · Consistent</span><h3>Same face, every shot</h3><p>Character and product sheets.</p></div>
+  <div class="card"><span class="k">03 · Storyboard</span><h3>See it before you pay</h3><p>Every shot as a still first.</p></div>
+  <div class="card"><span class="k">04 · Edit</span><h3>A real timeline</h3><p>Fix one shot, not the whole film.</p></div>
  </div>
- <div class="ad vc pv"><video data-src="assets/wf/editor-film.mp4" poster="assets/wf/editor-film.webp" muted loop playsinline preload="none"></video><span class="tag"><b>Editor</b> finished film</span><span class="snd">▶ Sound</span></div>
+ <div class="ad vc pv"><video data-src="assets/insp/od_insp_rooftop.mp4" poster="assets/insp/od_insp_rooftop.jpg" muted loop playsinline preload="none"></video><span class="tag"><b>UGC</b> serum, first try</span><span class="snd">▶ Sound</span></div>
 </div>
 <div class="foot"><span class="mono num"><b>06</b> / 10</span><div class="bar"><i style="width:60.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
 <section data-i="6" class="s-wf2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
-<div class="hd"><div><span class="kick">Workflows</span><h2>16 workflows. <em>Pick one, ship an ad.</em></h2></div></div>
+<div class="hd"><div><span class="kick">Workflows</span><h2>Every ad format. <em>Ready to go.</em></h2></div></div>
 <div class="body">
- <div class="wrow">
+ <div class="wrow w6">
   <div class="w"><div class="vc"><video data-src="assets/wf/wf-ugc.mp4" poster="assets/wf/wf-ugc.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>UGC ads</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-clone.mp4" poster="assets/wf/wf-clone.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Ad multiplier</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-street.mp4" poster="assets/wf/wf-street.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Street interview</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-podcast.mp4" poster="assets/wf/wf-podcast.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Podcast</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-promo.mp4" poster="assets/wf/wf-promo.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>MicroDrama promo</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-clay.mp4" poster="assets/wf/wf-clay.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Claymation</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-reveal.mp4" poster="assets/wf/wf-reveal.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Product reveal</span></div>
-  <div class="w"><div class="vc"><video data-src="assets/wf/wf-talk.mp4" poster="assets/wf/wf-talk.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Talking objects</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/insp/od_insp_dewlab.mp4" poster="assets/insp/od_insp_dewlab.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Street interview</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/insp/od_insp_strand.mp4" poster="assets/insp/od_insp_strand.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Podcast</span></div>
+  <div class="w"><div class="vc"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/5a2fb89efe764394a2a4596d3ad4a608/ref_rain_confession_hindi_1080p.mp4" poster="assets/ads/rain.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>MicroDrama</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/ads/Claymation_Hearty.mp4" poster="assets/ads/Claymation_Hearty.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Claymation</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/ads/BlaBliBlu.mp4" poster="assets/ads/BlaBliBlu.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Product reveal</span></div>
  </div>
- <div class="also"><span class="mono">Also</span><i>Animated</i><i>Lego</i><i>Cinematic</i><i>Voice-over videos</i><i>B-roll videos</i><i>Dual character</i><i>Animated drama</i><i>Storyboards</i></div>
- <p class="tip"><b>For agencies:</b> Ad multiplier turns one winning client ad into many variants for testing.</p>
- <p class="trend"><span class="mono">Trend templates</span>Outfit change · “Thought you were someone else” · GTA style · Anime · Handcrafted miniature · 3D mascot</p>
+ <p class="more"><b>+10 more</b>Animated · Lego · Cinematic · Voice-over · B-roll · Trend templates</p>
 </div>
 <div class="foot"><span class="mono num"><b>07</b> / 10</span><div class="bar"><i style="width:70.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
 <section data-i="7" class="s-comp"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
-<div class="hd"><div><span class="kick">Top workflows</span><h2>Track competitors. <em>Clone what works.</em></h2></div></div>
+<div class="hd"><div><span class="kick">Competitor tracking + cloning</span><h2>Every competitor ad. <em>In one place.</em></h2></div></div>
 <div class="body"><div class="two">
- <div class="pane"><div class="txt"><span class="n">01 · Competitor tracking</span><h3>Every competitor ad, every morning</h3><p>Follow your clients' competitors in one place. See what they launch, and which ones they keep running.</p></div>
-  <div class="shot"><img src="assets/od_tracking_top_c.jpg" alt="OpenDirector competitor tracking"></div></div>
- <div class="pane"><div class="txt"><span class="n">02 · Competitor cloning</span><h3>A winning ad, remade for your client</h3><p>Change the cast, the setting and the product. The edit carries over. Left: Supernova's original. Right: our clone for MySivi.</p></div>
-  <div class="shot cmp"><div class="vc fill"><video data-src="assets/video/mysivi_vs_supernova.mp4" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div></div></div>
+ <div class="pane">
+  <div class="txt"><span class="n">01 · Track</span><h3>Type a brand. See every ad it runs.</h3></div>
+  <div class="mg trk">
+   <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>app.opendirector.co/competitors</span></div>
+   <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="typed">Mamaearth</span><i class="caret"></i><em class="cnt">226 brands tracked</em></div>
+   <div class="brand"><img src="assets/track/m12.jpg" alt=""><div><b>Mamaearth</b><span>566 live · 11,974 ads</span></div><button class="an">✦ Analyze with Claude</button></div>
+   <div class="grid">
+    <div class="g"><img src="assets/track/m4.jpg" alt=""><span>118 days live</span></div>
+    <div class="g"><img src="assets/track/m6.jpg" alt=""><span>New · 2d</span></div>
+    <div class="g"><img src="assets/track/m7.jpg" alt=""><span>New · 2d</span></div>
+    <div class="g"><img src="assets/track/m8.jpg" alt=""><span>New · 1d</span></div>
+    <div class="g"><img src="assets/track/m11.jpg" alt=""><span>New · 2d</span></div>
+    <div class="g"><img src="assets/track/m3.jpg" alt=""><span>New · 2d</span></div>
+   </div>
+   <div class="insight">
+    <span class="mono">Claude · what's working for Mamaearth</span>
+    <p><b>1</b>Most new ads push one offer: the OMG Buy 1 Get 1 sale.</p>
+    <p><b>2</b>Longest runner: a sunscreen UGC ad, live 118 days.</p>
+    <p><b>3</b>Hinglish hooks win: “Ziddi dandruff?”</p>
+   </div>
+  </div>
+ </div>
+ <div class="pane">
+  <div class="txt"><span class="n">02 · Clone</span><h3>Remake the winner for your client.</h3></div>
+  <div class="shot cmp"><div class="vc fill"><video data-src="assets/video/mysivi_vs_supernova.mp4" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div></div>
+  <p class="cap mono">Left: Supernova's ad · Right: our clone for MySivi</p>
+ </div>
 </div></div>
 <div class="foot"><span class="mono num"><b>08</b> / 10</span><div class="bar"><i style="width:80.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
@@ -574,18 +758,30 @@ em{font-style:normal;color:var(--pink)}
 <div class="hd"><div><span class="kick">Editing inside Claude</span><h2>Edit your video <em>by chatting with Claude.</em></h2></div></div>
 <div class="body">
  <div class="steps">
-  <div><b>01</b><h3>Connect</h3><p>Add OpenDirector to Claude, Claude Code or Codex in one step.</p></div>
-  <div><b>02</b><h3>Ask</h3><p>Type what you want changed, in plain words.</p></div>
-  <div><b>03</b><h3>Review</h3><p>Claude edits the real timeline. You check and tweak it in the Editor.</p></div>
+  <div><b>01</b><h3>Comment</h3><p>Pin a note on any moment of the timeline.</p></div>
+  <div><b>02</b><h3>Claude edits</h3><p>The real timeline, not a re-render.</p></div>
+  <div><b>03</b><h3>Export</h3><p>Check it in the Editor, then export.</p></div>
  </div>
- <div class="chat">
-  <span class="mono">Claude · OpenDirector connected</span>
-  <p class="u">Lay out my 4 kitchen shots and add room tone.</p>
-  <p class="a">Done. 4 shots are on the timeline, with room tone under all of them.</p>
-  <p class="u">Add Hinglish captions. Highlight the key words.</p>
-  <p class="a">Captions added and key words highlighted. Open it in the Editor to review.</p>
+ <div class="mg ed">
+  <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>OpenDirector · AI editor · Lip balm ad</span><em class="lv">● Claude connected</em></div>
+  <div class="side">
+   <span class="mono">Claude</span>
+   <p class="u c1">@0:06 Cut faster here, it drags.</p>
+   <p class="a r1">Trimmed shot 2 by 0.8 s and moved the cut onto the beat.</p>
+   <p class="u c2">Highlight the key words in the captions.</p>
+   <p class="a r2">Done. 6 key words now pop in pink.</p>
+  </div>
+  <div class="view"><div class="ph vc"><video data-src="assets/insp/od_insp_glossary.mp4" poster="assets/insp/od_insp_glossary.jpg" muted loop playsinline preload="none"></video></div></div>
+  <div class="tl">
+   <div class="ruler"><span>0:00</span><span>0:05</span><span>0:10</span><span>0:15</span><span>0:20</span><span>0:25</span></div>
+   <div class="trk v"><small>Video</small><div class="clips"><i class="k k1"><img src="assets/ed/t0.jpg" alt=""></i><i class="k k2"><img src="assets/ed/t1.jpg" alt=""></i><i class="k k3"><img src="assets/ed/t2.jpg" alt=""></i><i class="k k4"><img src="assets/ed/t3.jpg" alt=""></i></div></div>
+   <div class="trk c"><small>Captions</small><div class="clips"><i></i><i class="hl"></i><i></i><i class="hl"></i><i></i><i class="hl"></i><i></i></div></div>
+   <div class="trk m"><small>Music</small><div class="clips"><i class="wave"></i></div></div>
+   <div class="trk s"><small>SFX</small><div class="clips"><i style="left:12%"></i><i style="left:37%"></i><i style="left:61%"></i><i style="left:84%"></i></div></div>
+   <div class="pin"><b>A</b><span>Cut faster here</span></div>
+   <div class="play"></div>
+  </div>
  </div>
- <div class="res"><div class="ad vc"><video data-src="assets/wf/wf-ugc.mp4" poster="assets/wf/wf-ugc.webp" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><span class="mono">The result, in the Editor</span></div>
 </div>
 <div class="foot"><span class="mono num"><b>09</b> / 10</span><div class="bar"><i style="width:90.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
@@ -593,19 +789,14 @@ em{font-style:normal;color:var(--pink)}
 <div class="glow" style="left:1250px;top:200px;width:700px;height:700px;background:rgba(255,61,139,.16)"></div>
 <div class="hd"><div><span class="kick">Pricing</span><h2>Start today. <em>Pay only for what you make.</em></h2></div></div>
 <div class="body">
- <div class="plans">
-  <div class="plan"><span class="k">Monthly</span><b>$10</b><small>/mo + taxes</small><ul><li>10 credits every month</li><li>22 Seedance 2.5 clips of 4 s</li><li>vs 17 on Higgsfield</li></ul></div>
-  <div class="plan hot"><span class="k">Monthly · most popular</span><b>$25</b><small>/mo + taxes</small><ul><li>25 credits every month</li><li>55 Seedance 2.5 clips of 4 s</li><li>vs 42 on Higgsfield</li></ul></div>
-  <div class="plan"><span class="k">One-time packs</span><b>₹1,120</b><small>incl. GST · 10 credits</small><ul><li>₹2,800 · 25 credits</li><li>₹11,200 · 100 credits</li><li>Agency packs: custom pricing</li></ul></div>
- </div>
- <p class="ticks"><i>Unlimited parallel generations on every plan</i><i>Credits never expire</i><i>Every model at its cheapest price</i></p>
- <p class="url">opendirector.co</p>
+ <div class="pshot"><img src="assets/shots/od_plans.jpg" alt="OpenDirector pricing page"><span class="mono">opendirector.co/pricing · live</span></div>
+ <p class="ticks"><i>Unlimited parallel generations</i><i>Credits never expire</i><i>Custom packs for agencies</i></p>
  <div class="how">
   <span class="mono">How to start</span>
   <h3>Your own <em>WhatsApp group.</em></h3>
-  <ol><li>We create a dedicated WhatsApp group for your team.</li><li>We add your team to your OpenDirector workspace.</li><li>Top up credits and start creating.</li><li>Our team supports you at every step, in the same group.</li></ol>
+  <ol><li>We open a group for your team.</li><li>We add your team to OpenDirector.</li><li>Top up and start creating.</li></ol>
  </div>
- <p class="src">Higgsfield counts: its model prices read on higgsfield.ai, 19 Nov 2026, Plus plan at 4.9¢ a credit. Plan counts assume Seedance 2.5 clips at 480p, 4 s each. USD plans + taxes; INR packs incl. GST.</p>
+ <p class="url">opendirector.co</p>
 </div>
 <div class="foot"><span class="mono num"><b>10</b> / 10</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Get started</span></div><div class="grain"></div></section>
 

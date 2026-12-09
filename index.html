@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenDirector for Agencies</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+#stage>section.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+#stage>section:not(.on) *{animation:none!important}
+:root{--ink:#070708;--panel:#111114;--panel2:#17171b;--line:#26262e;--text:#f6f6f8;--mute:#9d9daa;--pink:#ff3d8b;--violet:#9b7bf2;--paper:#f4f3f1}
+#stage>section{background:var(--ink);color:var(--text);isolation:isolate;font-family:'DM Sans',system-ui,sans-serif}
+#stage>section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45) 100%)}
+.gridov{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none}
+.grain{position:absolute;inset:-50%;z-index:21;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em}
+.top{position:absolute;left:96px;right:96px;top:52px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.lock{display:flex;align-items:center;gap:22px}.lock img{height:38px;width:auto;display:block}.lock .vama{height:46px}.lock .x{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--mute)}
+.top .meta{font-size:18px;color:var(--mute)}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;align-items:center;gap:28px;z-index:30}
+.foot .num{font-size:18px;color:var(--mute);white-space:nowrap}.foot .num b{color:var(--text);font-weight:500}
+.foot .bar{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.foot .bar i{display:block;height:100%;background:var(--pink)}
+.foot .sect{font-size:18px;color:var(--pink);white-space:nowrap}
+/* type */
+.kick{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:22px;color:var(--pink);display:block;margin-bottom:18px}
+h1,h2{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:0}
+h2{font-size:92px}
+h3{font-family:'DM Sans',sans-serif;font-weight:700;margin:0}
+p{margin:0}
+em{font-style:normal;color:var(--pink)}
+.hd{position:absolute;left:96px;right:96px;top:150px;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;z-index:5}
+.hd .side{font-size:26px;line-height:1.4;color:var(--mute);max-width:560px;text-align:right}
+.body{position:absolute;left:96px;right:96px;top:330px;bottom:120px;z-index:5}
+/* ad cards */
+.ad{position:absolute;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.6);background:#000}
+.ad img{display:block;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;bottom:16px;background:rgba(7,7,8,.82);border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+.tag b{color:var(--pink);font-weight:500}
+/* cover */
+.s-cover .copy{position:absolute;left:96px;top:170px;width:1000px;z-index:5}
+.s-cover .lockup{display:flex;align-items:center;gap:30px;margin-bottom:56px}
+.s-cover .lockup .od{height:62px}.s-cover .lockup .vm{height:86px}.s-cover .lockup span{font-family:'JetBrains Mono',monospace;font-size:34px;color:var(--mute)}
+.s-cover h1{font-size:136px}
+.s-cover .sub{font-size:34px;line-height:1.35;color:#e6e6ec;margin-top:40px;max-width:900px}
+.s-cover .sub b{color:var(--pink);font-weight:700}
+.s-cover .prep{position:absolute;left:96px;bottom:120px;font-size:20px;color:var(--mute);z-index:5}
+.s-cover .a1{left:1120px;top:250px;width:330px;height:418px;transform:rotate(-7deg)}
+.s-cover .a2{left:1330px;top:170px;width:360px;height:640px;z-index:3}
+.s-cover .a3{left:1560px;top:300px;width:300px;height:380px;transform:rotate(7deg)}
+/* about */
+.s-about .left{position:absolute;left:0;top:0;width:520px}
+.s-about .big{font-size:44px;line-height:1.2;font-weight:700}
+.s-about .big em{font-weight:700}
+.s-about .spc{margin-top:32px;display:inline-flex;align-items:center;gap:14px;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:12px 24px;font-size:24px;font-weight:500}
+.s-about .spc i{width:12px;height:12px;border-radius:50%;background:var(--pink);display:block}
+.s-about .facts{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+.s-about .facts div{border-left:4px solid var(--pink);padding-left:22px}
+.s-about .facts b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:56px;line-height:1;display:block}
+.s-about .facts span{font-size:22px;color:var(--mute)}
+.s-about .wall{position:absolute;left:600px;right:0;top:0}
+.s-about .grp{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:18px;color:var(--mute);margin:0 0 14px}
+.s-about .grp+.tiles{margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tile{position:relative;background:var(--paper);border-radius:18px;height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tile img.ic{width:62px;height:62px;border-radius:15px;object-fit:cover}
+.tile img.wm{max-width:150px;max-height:58px;object-fit:contain}
+.tile span{font-size:18px;font-weight:700;color:#141418}
+.tile.me{outline:4px solid var(--pink);outline-offset:-4px}
+.tile.me::after{content:"YOU";position:absolute;top:10px;right:10px;background:var(--pink);color:#070708;font:500 13px 'JetBrains Mono',monospace;letter-spacing:.1em;padding:4px 8px;border-radius:6px}
+/* price */
+.s-price .chart{position:absolute;left:0;top:0;width:1020px}
+.s-price .ch-h{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:18px;color:var(--mute);border-bottom:2px solid var(--line);padding-bottom:14px}
+.row3{display:grid;grid-template-columns:120px 1fr 150px;align-items:center;gap:24px;padding:26px 0;border-bottom:1.5px solid var(--line)}
+.row3 .res{font-family:'Anton',Impact,sans-serif;font-size:44px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.br{display:flex;align-items:center;gap:16px;font-size:22px}
+.br i{display:block;height:30px;border-radius:6px}
+.br.od i{background:var(--pink)}.br.hf i{background:#3a3a44}
+.br b{font-weight:700}.br.hf span{color:var(--mute)}
+.row3 .sv{font-family:'Anton',Impact,sans-serif;font-size:56px;color:var(--pink);text-align:right;line-height:1}
+.row3 .sv small{display:block;font:500 16px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--mute);margin-top:6px}
+.legend{display:flex;gap:28px;margin-top:20px;font-size:20px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:10px}.legend i{width:16px;height:16px;border-radius:4px;display:block}
+.s-price .cards{position:absolute;right:0;top:0;width:620px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:30px 34px}
+.card .k{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:18px;color:var(--pink)}
+.card h3{font-size:34px;margin-top:10px}
+.card p{font-size:22px;line-height:1.45;color:var(--mute);margin-top:10px}
+.vs{display:flex;align-items:flex-end;gap:26px;margin-top:16px}
+.vs div{display:flex;flex-direction:column}
+.vs b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:76px;line-height:1}
+.vs .o b{color:var(--pink)}.vs .h b{color:#5a5a66}
+.vs span{font-size:18px;color:var(--mute);margin-top:6px}
+.src{position:absolute;left:0;bottom:0;font-size:18px;color:#6e6e7a}
+/* workflows */
+.s-wf .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.wf{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.wf .shot{height:330px;position:relative;overflow:hidden;background:#0c0c0e;border-bottom:1.5px solid var(--line)}
+.wf .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.wf .duo{display:flex;gap:12px;justify-content:center;align-items:center;height:100%;padding:18px}
+.wf .duo img{height:100%;width:auto;border-radius:14px;object-fit:cover}
+.wf .duo .ar{font-size:40px;color:var(--pink)}
+.wf .txt{padding:28px 32px}
+.wf .n{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;font-size:18px;color:var(--pink);text-transform:uppercase}
+.wf h3{font-size:34px;margin-top:10px;line-height:1.15}
+.wf p{font-size:22px;line-height:1.45;color:var(--mute);margin-top:12px}
+/* mysivi */
+.s-my .brand{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.s-my .brand img{width:84px;height:84px;border-radius:20px}
+.s-my .brand b{font-size:34px;display:block}.s-my .brand span{font-size:22px;color:var(--mute)}
+.s-my .left{position:absolute;left:96px;top:150px;width:1060px;z-index:5}
+.s-my h2{font-size:104px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.stat{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:26px 30px}
+.stat b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:84px;line-height:1;color:var(--pink);display:block}
+.stat span{font-size:22px;line-height:1.35;color:var(--mute);display:block;margin-top:10px}
+.s-my .b1{left:1250px;top:150px;width:330px;height:587px;transform:rotate(-4deg)}
+.s-my .b2{left:1500px;top:250px;width:310px;height:551px;transform:rotate(5deg)}
+/* vama */
+.s-vama .row{position:absolute;left:0;right:0;top:0;height:420px}
+.s-vama .ad{position:absolute;top:0}
+.s-vama .v1{left:0;width:336px;height:425px}
+.s-vama .v2{left:360px;width:336px;height:425px}
+.s-vama .v3{left:720px;width:240px;height:425px}
+.s-vama .v4{left:984px;width:240px;height:425px}
+.s-vama .proof{position:absolute;right:0;top:0;width:470px;display:flex;flex-direction:column;gap:16px}
+.s-vama .proof .stat{padding:20px 26px}
+.s-vama .proof .stat b{font-size:64px}
+.s-vama .proof .stat span{margin-top:6px}
+.flow{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px}
+.flow .st{flex:1;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;font-size:22px;font-weight:700}
+.flow .st small{display:block;font:500 15px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin-bottom:4px}
+.flow .st.you{background:var(--pink);border-color:var(--pink);color:#070708}.flow .st.you small{color:#070708}
+.flow .ar{color:var(--pink);font-size:28px}
+/* plan */
+.s-plan table{border-collapse:collapse;width:1040px}
+.s-plan th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:18px;font-weight:500;color:var(--mute);text-align:left;padding:0 20px 16px 0;border-bottom:2px solid var(--text)}
+.s-plan td{font-size:30px;padding:24px 20px 24px 0;border-bottom:1.5px solid var(--line)}
+.s-plan td.e{font-family:'Anton',Impact,sans-serif;font-size:48px}
+.s-plan td.c{font-family:'Anton',Impact,sans-serif;font-size:48px;color:var(--pink)}
+.s-plan .note{font-size:22px;line-height:1.45;color:var(--mute);margin-top:24px;width:1040px}
+.s-plan .inc{position:absolute;right:0;top:0;width:600px}
+.s-plan .inc ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:16px}
+.s-plan .inc li{font-size:24px;line-height:1.35;padding-left:34px;position:relative;color:#e6e6ec}
+.s-plan .inc li::before{content:"";position:absolute;left:0;top:11px;width:14px;height:14px;border-radius:4px;background:var(--pink)}
+.s-plan .terms{margin-top:22px;border:1.5px dashed rgba(255,61,139,.6);border-radius:18px;padding:20px 24px;font-size:22px;color:var(--text)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.on .tile,.on .wf,.on .stat,.on .row3,.on .card,.on .flow .st{animation:rise .55s ease both}
+.on .tile:nth-child(2),.on .wf:nth-child(2),.on .stat:nth-child(2),.on .row3:nth-of-type(2),.on .card:nth-child(2),.on .flow .st:nth-child(3){animation-delay:.07s}
+.on .tile:nth-child(3),.on .wf:nth-child(3),.on .stat:nth-child(3),.on .row3:nth-of-type(3),.on .card:nth-child(3),.on .flow .st:nth-child(5){animation-delay:.14s}
+.on .tile:nth-child(4),.on .stat:nth-child(4),.on .row3:nth-of-type(4),.on .flow .st:nth-child(7){animation-delay:.21s}
+.on .tile:nth-child(5),.on .flow .st:nth-child(9){animation-delay:.28s}
+.on .tile:nth-child(n+6){animation-delay:.32s}
+.s-cover .top .lock{visibility:hidden}
+.tiles.i4{grid-template-columns:repeat(4,1fr)}
+.tile img.wm.big{max-width:170px;max-height:80px}
+.tile{height:150px}.tile img.ic{width:72px;height:72px}
+.s-about .grp+.tiles{margin-bottom:34px}
+.s-price .card p+p{margin-top:12px}
+.s-price .cards{gap:24px}
+.wf .shot{height:400px}
+.blurbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45)}
+.wf .duo{position:relative}
+.s-vama .row{height:470px}
+.s-vama .v1,.s-vama .v2,.s-vama .v3,.s-vama .v4{height:470px}
+.s-vama .v1{left:0;width:336px}.s-vama .v2{left:360px;width:336px}
+.s-vama .v3{left:720px;width:264px}.s-vama .v4{left:1008px;width:264px}
+.s-vama .proof{width:428px;height:470px;justify-content:space-between}
+.s-vama .proof .stat{flex:1;display:flex;flex-direction:column;justify-content:center}
+.s-vama .tag{top:16px;bottom:auto}
+.s-plan td{padding:32px 20px 32px 0}
+.s-plan .inc{top:0}
+:root{--hf:#D1FE17}
+/* about v3 */
+.s-about .left{width:560px}.s-about .wall{left:640px}
+.s-about .facts{margin-top:28px}
+.quote{margin-top:30px;background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:26px 30px}
+.quote .qh{display:flex;align-items:center;gap:16px}.quote .qh img{width:56px;height:56px;border-radius:14px}
+.quote .qh b{display:block;font-size:24px}.quote .qh span{font-size:18px;color:var(--mute)}
+.quote .qn{display:flex;align-items:baseline;gap:18px;margin-top:20px;font-family:'Anton',Impact,sans-serif}
+.quote .b4{font-size:72px;color:#5a5a66;line-height:1}.quote .ar{font-size:44px;color:var(--pink)}.quote .af{font-size:88px;color:var(--pink);line-height:1}
+.quote .ql{font-size:20px;color:var(--mute);margin-top:4px}
+.quote .qt{font-size:21px;line-height:1.45;color:#e6e6ec;margin-top:16px;font-style:italic}
+.tile{height:140px}
+/* price: Higgsfield green */
+.br.hf i{background:var(--hf)}.br.hf span{color:var(--hf)}
+.vs .h b{color:var(--hf)}
+.legend img.hflogo{height:22px;width:auto;margin-right:-2px}
+/* mysivi v3 */
+.ba{display:flex;align-items:stretch;gap:22px;margin-top:40px}
+.ba>div:not(.arr){flex:1;border-radius:22px;padding:24px 30px;border:1.5px solid var(--line);background:var(--panel)}
+.ba .now{background:var(--pink)!important;border-color:var(--pink)!important;color:#070708}
+.ba small{font:500 18px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ba .now small,.ba .now span{color:#070708}
+.ba b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:110px;line-height:1;margin-top:8px}
+.ba .was b{color:#6a6a76}
+.ba span{font-size:22px;color:var(--mute)}
+.ba .arr{align-self:center;font-size:56px;color:var(--pink)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.mini div{border-left:4px solid var(--pink);padding-left:18px}
+.mini b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:50px;line-height:1;display:block}
+.mini span{font-size:19px;color:var(--mute);display:block;margin-top:6px}
+.s-my h2{font-size:100px}
+/* ads gallery */
+.gal{display:flex;gap:14px;height:420px}
+.gal .ad{position:relative;flex:1;height:420px;border-radius:20px}
+.gal .tag{font-size:15px;padding:6px 12px;left:10px;bottom:10px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.strip div{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:20px 26px}
+.strip b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:60px;color:var(--pink);line-height:1;display:block}
+.strip span{font-size:21px;color:var(--mute);display:block;margin-top:6px}
+/* help */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.pl{background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:40px 40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pl::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--pink)}
+.pl .n{font:500 20px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.pl b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:104px;line-height:1;margin-top:34px;white-space:nowrap}
+.pl h3{font-size:36px;margin-top:30px}
+.pl p{font-size:24px;line-height:1.45;color:var(--mute);margin-top:14px}
+.on .pl{animation:rise .55s ease both}.on .pl:nth-child(2){animation-delay:.1s}.on .pl:nth-child(3){animation-delay:.2s}
+/* credits */
+.coin{position:absolute;left:0;top:0;width:520px;height:620px;border-radius:30px;background:linear-gradient(160deg,#ff3d8b 0%,#c4246a 100%);color:#070708;padding:44px;display:flex;flex-direction:column}
+.coin .mono{font-size:18px}
+.coin b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:150px;line-height:.92;margin-top:auto;text-transform:uppercase}
+.coin b em{color:#fff}
+.coin p{font-size:26px;font-weight:700;margin-top:26px}
+.rules{position:absolute;left:580px;top:0;width:560px;display:flex;flex-direction:column;gap:26px}
+.rules div{border-left:4px solid var(--pink);padding-left:24px}
+.rules h3{font-size:32px}.rules p{font-size:22px;line-height:1.4;color:var(--mute);margin-top:6px}
+.eg{position:absolute;right:0;top:0;width:520px;background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:32px 34px}
+.eg .mono{font-size:18px;color:var(--pink)}
+.eg div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1.5px solid var(--line)}
+.eg div:last-child{border-bottom:0}
+.eg div span{font-size:22px;color:#e6e6ec}.eg div b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:44px;color:var(--pink);white-space:nowrap}
+.pillars{height:480px}
+.s-help .bottom{position:absolute;left:0;bottom:0;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:64px;line-height:1}
+.coin b{font-size:112px;white-space:nowrap}
+.eg div span{font-size:20px}
+.s-ads .gal .ad:nth-child(3) .tag{bottom:auto;top:10px}
+.s-my .left{top:140px}
+.s-my .brand{margin-bottom:18px}.s-my .brand img{width:68px;height:68px}
+.s-my h2{font-size:84px}
+.ba{margin-top:26px}.ba b{font-size:84px}.ba>div:not(.arr){padding:18px 26px}
+.mini{margin-top:18px}.mini b{font-size:42px}
+.dq{margin-top:22px;border-left:4px solid var(--pink);padding:4px 0 4px 24px}
+.dq p{font-size:21px;line-height:1.45;color:#e6e6ec;font-style:italic}
+.dq span{display:block;margin-top:10px;font-size:19px;color:var(--mute)}.dq span b{color:var(--text)}
+/* videos */
+.vc{position:relative;border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:#000;cursor:pointer;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.vc video{display:block;width:100%;height:100%;object-fit:cover}
+.vc .tag{font-size:16px;padding:7px 14px;left:12px;bottom:12px}
+.vc .snd{position:absolute;right:12px;top:12px;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.08em;background:rgba(7,7,8,.75);border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;color:var(--text);opacity:.85}
+.vc:hover{border-color:var(--pink)}
+.wf .shot.cmp{background:#000}
+.wf .shot.cmp .vc{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+.wf .shot.cmp video{object-fit:contain}
+.wf .shot.cmp .tag{display:none}
+.agrid{display:flex;gap:20px;height:620px}
+.agrid .wide{display:flex;flex-direction:column;gap:16px;width:540px;flex:none}
+.agrid .wide .vc{height:302px}
+.agrid .tall{flex:1;height:620px}
+.s-vama2 .vrow{position:absolute;left:0;top:0;display:flex;gap:24px;height:600px}
+.s-vama2 .r45{width:474px;height:600px}
+.s-vama2 .r916{width:338px;height:600px}
+.s-vama2 .proof{position:absolute;right:0;top:0;width:330px;height:600px;display:flex;flex-direction:column;gap:16px}
+.s-vama2 .proof .stat{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 24px}
+.s-vama2 .proof .stat b{font-size:52px}
+.s-vama2 .proof .stat span{font-size:19px}
+.s-cover .ad.vc{position:absolute}
+.s-cover .a1 .snd,.s-cover .a3 .snd{display:none}
+.s-cover .a1 .tag{bottom:auto;top:16px}
+/* ===== agency deck ===== */
+.s-cover .copy{top:150px;width:1060px}
+.s-cover .lockup{margin-bottom:40px}.s-cover .lockup .od{height:70px}
+.s-cover h1{font-size:118px}
+.s-cover .sub{font-size:30px;margin-top:34px;max-width:880px}
+/* about */
+.s-about .facts{margin-top:0;gap:18px}
+.s-about .facts b{font-size:48px}
+.quote{margin-top:22px;padding:22px 26px}
+.quote .qn{margin-top:14px}.quote .b4{font-size:60px}.quote .af{font-size:76px}
+.quote.q2 .qt{margin-top:14px;font-size:21px}
+.tiles.i6{grid-template-columns:repeat(6,1fr);gap:12px}
+.tiles.i6 .tile{height:128px}.tiles.i6 .tile img.ic{width:62px;height:62px}.tiles.i6 .tile span{font-size:16px}
+.tile.w2{grid-column:span 2}
+.s-about .wall{top:0}
+/* proof */
+.cases{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;height:100%}
+.cs{display:flex;flex-direction:column}
+.cs .ad{position:relative;height:400px;border-radius:22px}
+.cs .ad.vc video{object-fit:cover}
+.cs .mono{font-size:18px;color:var(--mute);margin-top:22px}
+.cs b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:72px;line-height:1;color:var(--pink);margin-top:10px;white-space:nowrap}
+.cs p{font-size:22px;line-height:1.4;color:var(--mute);margin-top:10px}
+.on .cs{animation:rise .55s ease both}.on .cs:nth-child(2){animation-delay:.07s}.on .cs:nth-child(3){animation-delay:.14s}.on .cs:nth-child(4){animation-delay:.21s}.on .cs:nth-child(5){animation-delay:.28s}
+/* price */
+.s-price2 .tbl{position:absolute;left:0;top:0;width:1060px}
+.tr{display:grid;grid-template-columns:1fr 190px 210px 150px;align-items:center;padding:15px 0;border-bottom:1.5px solid var(--line);font-size:26px}
+.tr.th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:17px;color:var(--mute);border-bottom:2px solid var(--text);padding-top:0}
+.tr.th span{display:flex;align-items:center;gap:8px}.tr .hflogo{height:20px}
+.tr b{font-weight:700}.tr i{font-style:normal;color:var(--hf)}
+.tr em{font-family:'Anton',Impact,sans-serif;font-size:40px;text-align:right;line-height:1}
+.tr:last-of-type{background:linear-gradient(90deg,rgba(255,61,139,.12),transparent)}
+.s-price2 .unit{font-size:18px;color:#6e6e7a;margin-top:14px}
+.agency{position:absolute;right:0;top:0;width:600px;background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:34px 38px;overflow:hidden}
+.agency::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pink)}
+.agency .mono{font-size:17px;color:var(--pink)}
+.agency h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:64px;line-height:.95;margin-top:14px}
+.agency .m{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1.5px solid var(--line)}
+.agency .m:first-of-type{margin-top:22px}
+.agency .m span{font-size:24px;font-weight:700}.agency .m b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:52px}
+.agency .m.hf span,.agency .m.hf b{color:var(--hf)}
+.agency .calc{font-size:20px;color:var(--mute);margin-top:12px}
+.agency .keep{margin-top:20px;background:var(--pink);color:#070708;border-radius:18px;padding:16px 22px;display:flex;align-items:center;gap:18px}
+.agency .keep b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:60px;line-height:1}
+.agency .keep span{font-size:20px;font-weight:700;line-height:1.3}
+.s-price2 .src{bottom:-40px}
+/* speed */
+.s-speed .par{position:absolute;left:0;top:0;width:560px;display:flex;flex-direction:column;gap:22px}
+.s-speed .par .card{height:288px;display:flex;flex-direction:column}
+.s-speed .par .card b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:150px;line-height:1;margin-top:10px}
+.s-speed .par .o b{color:var(--pink)}.s-speed .par .h b{color:var(--hf)}.s-speed .par .h .k{color:var(--mute)}
+.s-speed .par .card p{margin-top:auto}
+.models{position:absolute;left:610px;right:0;top:0;height:598px;background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:34px 40px}
+.models .mono{font-size:18px;color:var(--pink)}
+.mcols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
+.mcols div{display:flex;flex-direction:column;gap:12px}
+.mcols small{font:500 16px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.mcols i{font-style:normal;font-size:22px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:11px 16px}
+.models .nb{position:absolute;left:40px;right:40px;bottom:30px;font-size:22px;color:var(--mute)}
+/* product */
+.s-prod .hd{right:560px}
+.feat{position:absolute;left:0;top:0;width:1150px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.feat .card{height:288px}
+.feat .card h3{font-size:36px;margin-top:14px}
+.s-prod .pv{position:absolute;right:30px;top:-200px;width:420px;height:746px;transform:rotate(3deg)}
+/* workflows */
+.wrow{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
+.wrow .w{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wrow .vc{width:100%;height:340px;border-radius:18px}
+.wrow .vc .snd{font-size:12px;padding:4px 9px}
+.wrow .w>span{font-size:21px;font-weight:700}
+.on .wrow .w{animation:rise .5s ease both}
+.on .wrow .w:nth-child(2){animation-delay:.05s}.on .wrow .w:nth-child(3){animation-delay:.1s}.on .wrow .w:nth-child(4){animation-delay:.15s}.on .wrow .w:nth-child(5){animation-delay:.2s}.on .wrow .w:nth-child(6){animation-delay:.25s}.on .wrow .w:nth-child(7){animation-delay:.3s}.on .wrow .w:nth-child(8){animation-delay:.35s}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+.also .mono,.trend .mono{font-size:17px;color:var(--mute);margin-right:10px}
+.also i{font-style:normal;font-size:20px;border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 20px}
+.trend{margin-top:22px;font-size:22px;color:var(--mute)}.trend .mono{color:var(--pink)}
+/* compete */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;height:100%}
+.pane{background:var(--panel);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.pane .txt{padding:28px 34px 22px}
+.pane .n{font:500 18px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.pane h3{font-size:34px;margin-top:10px}
+.pane p{font-size:21px;line-height:1.45;color:var(--mute);margin-top:10px}
+.pane .shot{flex:1;position:relative;overflow:hidden;border-top:1.5px solid var(--line);background:#000}
+.pane .shot img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}
+.pane .shot.cmp .vc{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+.pane .shot.cmp video{object-fit:contain}
+/* claude */
+.steps{position:absolute;left:0;top:0;width:500px;display:flex;flex-direction:column;gap:34px}
+.steps div{display:grid;grid-template-columns:90px 1fr;column-gap:10px}
+.steps b{grid-row:span 2;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:60px;color:var(--pink);line-height:1}
+.steps h3{font-size:34px}.steps p{font-size:22px;line-height:1.4;color:var(--mute);margin-top:6px}
+.chat{position:absolute;left:560px;top:0;width:790px;height:598px;background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:30px 36px;display:flex;flex-direction:column;gap:18px}
+.chat .mono{font-size:16px;color:var(--mute);margin-bottom:6px}
+.chat p{max-width:520px;font-size:22px;line-height:1.4;padding:18px 24px;border-radius:20px}
+.chat .u{align-self:flex-end;background:var(--pink);color:#070708;font-weight:500}
+.chat .a{align-self:flex-start;background:var(--panel2);border:1.5px solid var(--line)}
+.on .chat p{animation:rise .5s ease both}.on .chat p:nth-of-type(2){animation-delay:.5s}.on .chat p:nth-of-type(3){animation-delay:1s}.on .chat p:nth-of-type(4){animation-delay:1.5s}
+.res{position:absolute;right:0;top:0;width:330px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.res .ad{position:relative;width:330px;height:540px}
+.res .mono{font-size:15px;color:var(--mute)}
+/* start */
+.plans{position:absolute;left:0;top:0;width:1180px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plan{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:28px 32px;position:relative;overflow:hidden}
+.plan.hot{border-color:var(--pink);box-shadow:0 0 0 1.5px var(--pink)}
+.plan.hot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pink)}
+.plan .k{font:500 16px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.plan.hot .k{color:var(--pink)}
+.plan b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:96px;line-height:1;margin-top:14px}
+.plan small{font-size:20px;color:var(--mute)}
+.plan ul{list-style:none;padding:18px 0 0;margin:18px 0 0;border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.plan li{font-size:22px}
+.ticks{position:absolute;left:0;top:432px;display:flex;gap:30px;font-size:21px;color:var(--mute)}
+.ticks i{font-style:normal}.ticks i::before{content:"✓ ";color:var(--pink)}
+.url{position:absolute;left:0;top:500px;font-family:'Anton',Impact,sans-serif;font-size:56px;text-transform:uppercase}
+.how{position:absolute;right:0;top:0;width:500px;background:var(--panel);border:1.5px solid var(--pink);border-radius:26px;padding:32px 34px}
+.how .mono{font-size:16px;color:var(--pink)}
+.how h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:56px;line-height:.95;margin-top:12px}
+.how ol{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:18px}
+.how li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;font-size:21px;line-height:1.35}
+.how li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--pink);color:#070708;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
+.s-start .src{bottom:-40px;max-width:1180px}
+.on .plan{animation:rise .55s ease both}.on .plan:nth-child(2){animation-delay:.08s}.on .plan:nth-child(3){animation-delay:.16s}
+
+/* fixes v2 */
+.s-cover h1{font-size:100px}.s-cover .copy{width:1080px}
+.s-prod h2{font-size:78px}.s-prod .hd{right:520px}
+.wrow .vc{height:400px}
+.tip{margin-top:20px;font-size:22px;color:#e6e6ec}.tip b{color:var(--pink)}
+.trend{margin-top:12px}
+.also{margin-top:26px}
+
+#lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#lb.on{display:flex}#lb video{max-width:92vw;max-height:86vh;border-radius:12px;background:#000}
+#lb .x{font:12px 'JetBrains Mono',monospace;color:#888;letter-spacing:.08em}
+.hint{position:fixed;right:14px;bottom:10px;font:12px 'JetBrains Mono',monospace;color:#555;z-index:99;letter-spacing:.06em}
+</style></head><body>
+<div id="stage">
+<section data-i="0" class="s-cover"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="glow" style="left:1150px;top:120px;width:760px;height:760px;background:rgba(255,61,139,.22)"></div>
+<div class="glow" style="left:-200px;top:600px;width:700px;height:600px;background:rgba(155,123,242,.12)"></div>
+<div class="copy">
+  <div class="lockup"><img class="od" src="assets/logos/od-white.png" alt="OpenDirector"></div>
+  <span class="kick">AI video studio for agencies</span>
+  <h1>Create and edit<br>AI videos at<br><em>a fraction of the cost.</em></h1>
+  <p class="sub">Every top model, end-to-end workflows and editing inside Claude, in one product. <b>The Higgsfield alternative</b> for teams that ship video at volume.</p>
+</div>
+<div class="ad vc a1"><video data-src="https://storage.googleapis.com/surgegrowth-media/videos/fb_1797044171709100.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Kannada</span><span class="snd">▶ Sound</span></div>
+<div class="ad vc a3"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/7fc85eb91ec0477b90d4061c98daad48/ref_cheerio_ugc.mp4" muted loop playsinline preload="none"></video><span class="tag" style="left:auto;right:16px"><b>Cheerio</b> UGC</span><span class="snd">▶ Sound</span></div>
+<div class="ad vc a2"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Hindi</span><span class="snd">▶ Sound</span></div>
+<div class="foot"><span class="mono num"><b>01</b> / 10</span><div class="bar"><i style="width:10.0%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
+
+<section data-i="1" class="s-about"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Who we are</span><h2>Built by engineers. <em>Trusted by brands.</em></h2></div></div>
+<div class="body">
+ <div class="left">
+  <div class="facts">
+   <div><b>IIT KGP × IIT B</b><span>A team of AI filmmakers and engineers</span></div>
+   <div><b>South Park Commons</b><span>Backed by the SF founder community</span></div>
+  </div>
+  <div class="quote">
+   <div class="qh"><img src="assets/logos/srimandir.png" alt="Sri Mandir"><div><b>Abhishek Kushwaha</b><span>Senior Video Editor, Sri Mandir</span></div></div>
+   <div class="qn"><span class="b4">20</span><span class="ar">→</span><span class="af">45–60</span></div>
+   <p class="ql">videos per editor, per week</p>
+  </div>
+  <div class="quote q2">
+   <div class="qh"><img src="assets/logos/mysivi.png" alt="MySivi"><div><b>Devesh</b><span>Creative Director, MySivi</span></div></div>
+   <p class="qt">“The competitor cloning flow has been a game changer. We refresh our winning creatives and remake competitor ads in a fraction of the time.”</p>
+  </div>
+ </div>
+ <div class="wall">
+  <p class="grp">India</p>
+  <div class="tiles i6">
+<div class="tile"><img class="ic" src="assets/logos/mysivi.png" alt="MySivi"><span>MySivi</span></div>
+<div class="tile"><img class="ic" src="assets/logos/truemeds.png" alt="TrueMeds"><span>TrueMeds</span></div>
+<div class="tile"><img class="ic" src="assets/logos/srimandir.png" alt="Sri Mandir"><span>Sri Mandir</span></div>
+<div class="tile"><img class="ic" src="assets/logos/vama.png" alt="VAMA"><span>VAMA</span></div>
+<div class="tile"><img class="ic" src="assets/logos/seekho.png" alt="Seekho"><span>Seekho</span></div>
+<div class="tile"><img class="ic" src="assets/logos/kukufm.png" alt="Kuku FM"><span>Kuku FM</span></div>
+<div class="tile"><img class="ic" src="assets/logos/zudo.png" alt="Zudo"><span>Zudo</span></div>
+<div class="tile"><img class="ic" src="assets/logos/lokal.png" alt="Lokal"><span>Lokal</span></div>
+<div class="tile"><img class="ic" src="assets/logos/verticaltv.png" alt="VerticalTV"><span>VerticalTV</span></div>
+<div class="tile"><img class="ic" src="assets/logos/crafto.png" alt="Crafto"><span>Crafto</span></div>
+<div class="tile w2"><img class="wm big" src="assets/logos/redcliffe.png" alt="Redcliffe Labs"></div>
+  </div>
+  <p class="grp">International</p>
+  <div class="tiles i4">
+   <div class="tile"><img class="wm" src="assets/logos/hul.png" alt="HUL" style="max-height:66px"><span>Hindustan Unilever</span></div>
+   <div class="tile"><img class="wm" src="assets/logos/pg.svg" alt="P&amp;G" style="max-height:70px"></div>
+   <div class="tile"><img class="wm" src="assets/logos/cargobutler.png" alt="Cargo Butler" style="max-height:84px"></div>
+   <div class="tile"><img class="wm" src="assets/logos/dbakeraid.png" alt="D'BakerAid" style="max-width:220px"></div>
+  </div>
+ </div>
+</div>
+<div class="foot"><span class="mono num"><b>02</b> / 10</span><div class="bar"><i style="width:20.0%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
+
+<section data-i="2" class="s-proof"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Brands shipping on OpenDirector</span><h2>A week of production, <em>in a day.</em></h2></div><p class="side">Every ad here was made on OpenDirector.</p></div>
+<div class="body"><div class="cases">
+ <div class="cs"><div class="ad"><img src="assets/cheerio-ai.jpg" alt=""></div><span class="mono">Cheerio AI</span><b>₹240</b><p>per lead from an OpenDirector ad, half the account average</p></div>
+ <div class="cs"><div class="ad vc"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><span class="mono">Sri Mandir</span><b>~100</b><p>finished videos a day, under $2 each</p></div>
+ <div class="cs"><div class="ad"><img src="assets/mysivi_howareyou.jpg" alt=""></div><span class="mono">MySivi</span><b>200 → 800</b><p>videos a month with the same team</p></div>
+ <div class="cs"><div class="ad"><img src="assets/cb_h01.jpg" alt=""></div><span class="mono">Cargo Butler</span><b>1 day</b><p>for 6 ads and 4 rounds of changes</p></div>
+ <div class="cs"><div class="ad"><img src="assets/dba_f01.jpg" alt=""></div><span class="mono">D'BakerAid</span><b>1 day</b><p>for 4 finished ads from 498 raw clips</p></div>
+</div></div>
+<div class="foot"><span class="mono num"><b>03</b> / 10</span><div class="bar"><i style="width:30.0%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
+
+<section data-i="3" class="s-price2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Pricing vs Higgsfield</span><h2>Same models. <em>20–74% less.</em></h2></div></div>
+<div class="body">
+ <div class="tbl">
+  <div class="tr th"><span>Model</span><span>OpenDirector</span><span><img class="hflogo" src="assets/logos/higgsfield.png" alt="">Higgsfield</span><span>You save</span></div>
+  <div class="tr"><span>Seedance 2.0 · 480p</span><b>$0.077</b><i>$0.294</i><em>74%</em></div>
+  <div class="tr"><span>GPT Image 2 · 2K high</span><b>$0.220</b><i>$0.417</i><em>47%</em></div>
+  <div class="tr"><span>Seedance 2.0 · 720p</span><b>$0.167</b><i>$0.294</i><em>43%</em></div>
+  <div class="tr"><span>Gemini Omni Flash 1.2 · 1080p</span><b>$0.104</b><i>$0.159</i><em>35%</em></div>
+  <div class="tr"><span>Seedream 5.0 Pro · 2K</span><b>$0.100</b><i>$0.147</i><em>32%</em></div>
+  <div class="tr"><span>Seedance 2.5 · 720p</span><b>$0.254</b><i>$0.343</i><em>26%</em></div>
+  <div class="tr"><span>Seedance 2.5 · 1080p</span><b>$0.626</b><i>$0.784</i><em>20%</em></div>
+  <p class="unit">Video: price per second of output. Image: price per image.</p>
+ </div>
+ <div class="agency">
+  <span class="mono">For agencies · 100 ads a month</span>
+  <h3>Same client fee.<br><em>Bigger margin.</em></h3>
+  <div class="m od"><span>OpenDirector</span><b>$1,878</b></div>
+  <div class="m hf"><span>Higgsfield</span><b>$2,352</b></div>
+  <p class="calc">100 ads of 30 s each on Seedance 2.5 at 1080p.</p>
+  <div class="keep"><b>$474</b><span>a month stays with you, and unused credits never expire</span></div>
+ </div>
+ <p class="src">Higgsfield: credits each model's page on higgsfield.ai charges, read 19 Nov 2026, at its Plus plan's 4.9¢ a credit. OpenDirector: live rates on opendirector.co/pricing. Savings rounded.</p>
+</div>
+<div class="foot"><span class="mono num"><b>04</b> / 10</span><div class="bar"><i style="width:40.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
+
+<section data-i="4" class="s-speed"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Velocity</span><h2>No queue. <em>Unlimited parallel generations.</em></h2></div></div>
+<div class="body">
+ <div class="par">
+  <div class="card o"><span class="k">OpenDirector</span><b>∞</b><p>generations running at once</p></div>
+  <div class="card h"><span class="k">Higgsfield</span><b>3</b><p>at a time, the rest wait in line</p></div>
+ </div>
+ <div class="models">
+  <span class="mono">Every top model, one plan</span>
+  <div class="mcols">
+   <div><small>Video</small><i>Seedance 2.5</i><i>Seedance 2.0 · Fast · Mini</i><i>Veo 3.1 · Veo 3.1 Fast</i><i>Kling 3.0 · Motion Control</i><i>Gemini Omni Flash</i><i>FLUX 3</i></div>
+   <div><small>Image</small><i>GPT Image 2 · 2.5</i><i>Nano Banana 2.1</i><i>Seedream 5.0 Pro</i><i>Gemini 3.1 Flash Image</i><i>Ideogram 4.5</i></div>
+   <div><small>Audio</small><i>ElevenLabs TTS v4</i><i>Gemini Flash TTS</i><i>Music &amp; sound effects</i></div>
+  </div>
+  <p class="nb">New models land in your plan. No new subscription, always the cheapest price.</p>
+ </div>
+</div>
+<div class="foot"><span class="mono num"><b>05</b> / 10</span><div class="bar"><i style="width:50.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
+
+<section data-i="5" class="s-prod"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="glow" style="left:1300px;top:120px;width:620px;height:800px;background:rgba(255,61,139,.16)"></div>
+<div class="hd"><div><span class="kick">The product</span><h2>From idea to finished ad, <em>in one place.</em></h2></div></div>
+<div class="body">
+ <div class="feat">
+  <div class="card"><span class="k">01 · Create</span><h3>Every format</h3><p>Video, image, voice, music and sound effects, from a prompt or a first frame.</p></div>
+  <div class="card"><span class="k">02 · Stay consistent</span><h3>Same face, every shot</h3><p>Character, product and location sheets hold the face, outfit and product across shots.</p></div>
+  <div class="card"><span class="k">03 · Storyboard</span><h3>See it before you pay</h3><p>Every shot as a still before you spend a single credit on video.</p></div>
+  <div class="card"><span class="k">04 · Edit</span><h3>A real timeline</h3><p>Regenerate one shot, merge scenes, add transitions, music and SFX.</p></div>
+ </div>
+ <div class="ad vc pv"><video data-src="assets/wf/editor-film.mp4" poster="assets/wf/editor-film.webp" muted loop playsinline preload="none"></video><span class="tag"><b>Editor</b> finished film</span><span class="snd">▶ Sound</span></div>
+</div>
+<div class="foot"><span class="mono num"><b>06</b> / 10</span><div class="bar"><i style="width:60.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+
+<section data-i="6" class="s-wf2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Workflows</span><h2>16 workflows. <em>Pick one, ship an ad.</em></h2></div></div>
+<div class="body">
+ <div class="wrow">
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-ugc.mp4" poster="assets/wf/wf-ugc.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>UGC ads</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-clone.mp4" poster="assets/wf/wf-clone.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Ad multiplier</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-street.mp4" poster="assets/wf/wf-street.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Street interview</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-podcast.mp4" poster="assets/wf/wf-podcast.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Podcast</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-promo.mp4" poster="assets/wf/wf-promo.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>MicroDrama promo</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-clay.mp4" poster="assets/wf/wf-clay.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Claymation</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-reveal.mp4" poster="assets/wf/wf-reveal.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Product reveal</span></div>
+  <div class="w"><div class="vc"><video data-src="assets/wf/wf-talk.mp4" poster="assets/wf/wf-talk.webp" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><span>Talking objects</span></div>
+ </div>
+ <div class="also"><span class="mono">Also</span><i>Animated</i><i>Lego</i><i>Cinematic</i><i>Voice-over videos</i><i>B-roll videos</i><i>Dual character</i><i>Animated drama</i><i>Storyboards</i></div>
+ <p class="tip"><b>For agencies:</b> Ad multiplier turns one winning client ad into many variants for testing.</p>
+ <p class="trend"><span class="mono">Trend templates</span>Outfit change · “Thought you were someone else” · GTA style · Anime · Handcrafted miniature · 3D mascot</p>
+</div>
+<div class="foot"><span class="mono num"><b>07</b> / 10</span><div class="bar"><i style="width:70.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+
+<section data-i="7" class="s-comp"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Top workflows</span><h2>Track competitors. <em>Clone what works.</em></h2></div></div>
+<div class="body"><div class="two">
+ <div class="pane"><div class="txt"><span class="n">01 · Competitor tracking</span><h3>Every competitor ad, every morning</h3><p>Follow your clients' competitors in one place. See what they launch, and which ones they keep running.</p></div>
+  <div class="shot"><img src="assets/od_tracking_top_c.jpg" alt="OpenDirector competitor tracking"></div></div>
+ <div class="pane"><div class="txt"><span class="n">02 · Competitor cloning</span><h3>A winning ad, remade for your client</h3><p>Change the cast, the setting and the product. The edit carries over. Left: Supernova's original. Right: our clone for MySivi.</p></div>
+  <div class="shot cmp"><div class="vc fill"><video data-src="assets/video/mysivi_vs_supernova.mp4" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div></div></div>
+</div></div>
+<div class="foot"><span class="mono num"><b>08</b> / 10</span><div class="bar"><i style="width:80.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+
+<section data-i="8" class="s-claude"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="hd"><div><span class="kick">Editing inside Claude</span><h2>Edit your video <em>by chatting with Claude.</em></h2></div></div>
+<div class="body">
+ <div class="steps">
+  <div><b>01</b><h3>Connect</h3><p>Add OpenDirector to Claude, Claude Code or Codex in one step.</p></div>
+  <div><b>02</b><h3>Ask</h3><p>Type what you want changed, in plain words.</p></div>
+  <div><b>03</b><h3>Review</h3><p>Claude edits the real timeline. You check and tweak it in the Editor.</p></div>
+ </div>
+ <div class="chat">
+  <span class="mono">Claude · OpenDirector connected</span>
+  <p class="u">Lay out my 4 kitchen shots and add room tone.</p>
+  <p class="a">Done. 4 shots are on the timeline, with room tone under all of them.</p>
+  <p class="u">Add Hinglish captions. Highlight the key words.</p>
+  <p class="a">Captions added and key words highlighted. Open it in the Editor to review.</p>
+ </div>
+ <div class="res"><div class="ad vc"><video data-src="assets/wf/wf-ugc.mp4" poster="assets/wf/wf-ugc.webp" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><span class="mono">The result, in the Editor</span></div>
+</div>
+<div class="foot"><span class="mono num"><b>09</b> / 10</span><div class="bar"><i style="width:90.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+
+<section data-i="9" class="s-start"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="glow" style="left:1250px;top:200px;width:700px;height:700px;background:rgba(255,61,139,.16)"></div>
+<div class="hd"><div><span class="kick">Pricing</span><h2>Start today. <em>Pay only for what you make.</em></h2></div></div>
+<div class="body">
+ <div class="plans">
+  <div class="plan"><span class="k">Monthly</span><b>$10</b><small>/mo + taxes</small><ul><li>10 credits every month</li><li>22 Seedance 2.5 clips of 4 s</li><li>vs 17 on Higgsfield</li></ul></div>
+  <div class="plan hot"><span class="k">Monthly · most popular</span><b>$25</b><small>/mo + taxes</small><ul><li>25 credits every month</li><li>55 Seedance 2.5 clips of 4 s</li><li>vs 42 on Higgsfield</li></ul></div>
+  <div class="plan"><span class="k">One-time packs</span><b>₹1,120</b><small>incl. GST · 10 credits</small><ul><li>₹2,800 · 25 credits</li><li>₹11,200 · 100 credits</li><li>Agency packs: custom pricing</li></ul></div>
+ </div>
+ <p class="ticks"><i>Unlimited parallel generations on every plan</i><i>Credits never expire</i><i>Every model at its cheapest price</i></p>
+ <p class="url">opendirector.co</p>
+ <div class="how">
+  <span class="mono">How to start</span>
+  <h3>Your own <em>WhatsApp group.</em></h3>
+  <ol><li>We create a dedicated WhatsApp group for your team.</li><li>We add your team to your OpenDirector workspace.</li><li>Top up credits and start creating.</li><li>Our team supports you at every step, in the same group.</li></ol>
+ </div>
+ <p class="src">Higgsfield counts: its model prices read on higgsfield.ai, 19 Nov 2026, Plus plan at 4.9¢ a credit. Plan counts assume Seedance 2.5 clips at 480p, 4 s each. USD plans + taxes; INR packs incl. GST.</p>
+</div>
+<div class="foot"><span class="mono num"><b>10</b> / 10</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Get started</span></div><div class="grain"></div></section>
+
+</div>
+<div id="lb"><video controls playsinline></video><span class="x">Esc / click outside to close</span></div>
+<div class="hint">← → · F fullscreen</div>
+<script>
+(()=>{
+  const st=document.getElementById('stage'), ss=[...st.children];
+  const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`translate(-50%,-50%) scale(${k})`;};
+  addEventListener('resize',fit); fit();
+  let cur=-1;
+  const go=n=>{n=Math.max(0,Math.min(ss.length-1,n)); if(n===cur) return; if(cur>=0) ss[cur].classList.remove('on'); cur=n; ss[n].classList.add('on');
+    history.replaceState(null,'','#'+(n+1));
+    document.querySelectorAll('#stage video').forEach(v=>{ if(!ss[n].contains(v)) v.pause(); });
+    ss[n].querySelectorAll('video[data-src]').forEach(v=>{ if(!v.src) v.src=v.dataset.src; v.muted=true; v.play().catch(()=>{}); });};
+  go((parseInt(location.hash.slice(1))||1)-1);
+  addEventListener('keydown',e=>{const k=e.key;
+    if(lb.classList.contains('on')){ if(k==='Escape') closeLB(); return; }
+    if(['ArrowRight','PageDown','Enter',' '].includes(k)){e.preventDefault();go(cur+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1);}
+    else if(k==='Home')go(0); else if(k==='End')go(ss.length-1);
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  });
+  const lb=document.getElementById('lb'), lbv=lb.querySelector('video');
+  const closeLB=()=>{ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.classList.remove('on'); };
+  addEventListener('click',e=>{ if(e.target.closest('a')) return;
+    if(lb.classList.contains('on')){ if(!e.target.closest('#lb video')) closeLB(); return; }
+    const vc=e.target.closest('.vc'); if(vc){ const v=vc.querySelector('video'); v.pause(); lbv.src=v.dataset.src; lbv.muted=false; lb.classList.add('on'); lbv.play().catch(()=>{}); return; } go(e.clientX>innerWidth*0.3?cur+1:cur-1); });
+  let tx=null; addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); tx=null; });
+})();
+</script>
+</body></html>

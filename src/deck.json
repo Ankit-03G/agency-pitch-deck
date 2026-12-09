@@ -1,0 +1,13 @@
+{
+ "title": "OpenDirector for Agencies",
+ "meta": "OpenDirector · For agencies · Dec 2026",
+ "order": ["cover","about","proof","price","speed","product","workflows","compete","claude","start"],
+ "sections": [
+  {"name": "Intro", "start": "cover"},
+  {"name": "Who we are", "start": "about"},
+  {"name": "Proof", "start": "proof"},
+  {"name": "Why OpenDirector", "start": "price"},
+  {"name": "The product", "start": "product"},
+  {"name": "Get started", "start": "start"}
+ ]
+}

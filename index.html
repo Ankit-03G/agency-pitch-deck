@@ -636,6 +636,15 @@ em{font-style:normal;color:var(--pink)}
 .s-speed2 .q.tm .qt{display:none}
 .s-speed2 .q.tm .vc{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:190px;margin-top:14px}
 .s-speed2 .q.tm .rk{margin-top:12px}
+/* discovery questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.qq{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:28px;padding:44px 40px;overflow:hidden;display:flex;flex-direction:column}
+.qq::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pink)}
+.qq b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:120px;line-height:1;color:var(--pink)}
+.qq p{font-size:40px;line-height:1.3;font-weight:600;margin-top:auto}
+.on .qq{animation:rise .55s ease both}.on .qq:nth-child(2){animation-delay:.12s}.on .qq:nth-child(3){animation-delay:.24s}
+a.url{color:var(--text);text-decoration:none;cursor:pointer;z-index:10;border-bottom:4px solid var(--pink)}
+a.url:hover{color:var(--pink)}
 
 #lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #lb.on{display:flex}#lb video{max-width:92vw;max-height:86vh;border-radius:12px;background:#000}
@@ -655,7 +664,7 @@ em{font-style:normal;color:var(--pink)}
 <div class="ad vc a1"><video data-src="assets/ads/nothing_is_real.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Reel remake</b> first try</span></div>
 <div class="ad vc a2"><video data-src="https://media.surgegrowth.io/m/org_32BUsbSNVqeiB0GM4mfw7arReAV/c515369eccf44d37a19b6ee107b1104e/ref_srimandir_pitru_paksha.mp4" muted loop playsinline preload="none"></video><span class="tag"><b>Sri Mandir</b> Hindi</span><span class="snd">▶ Sound</span></div>
 <div class="ad vc a4"><video data-src="assets/ads/Desert_Beauty_Eyewa.mp4" poster="assets/ads/Desert_Beauty_Eyewa.jpg" muted loop playsinline preload="none"></video><span class="tag"><b>eyewa</b> Desert Beauty</span></div>
-<div class="foot"><span class="mono num"><b>01</b> / 10</span><div class="bar"><i style="width:10.0%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>01</b> / 11</span><div class="bar"><i style="width:9.1%"></i></div><span class="mono sect">Intro</span></div><div class="grain"></div></section>
 
 <section data-i="1" class="s-about2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Who we are</span><h2>Built by engineers. <em>Trusted by brands.</em></h2></div></div>
@@ -687,9 +696,21 @@ em{font-style:normal;color:var(--pink)}
   <div class="lc"><img src="assets/mono/crafto.png" alt="Crafto" style="height:50px"><span>Crafto</span></div>
  </div>
 </div>
-<div class="foot"><span class="mono num"><b>02</b> / 10</span><div class="bar"><i style="width:20.0%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>02</b> / 11</span><div class="bar"><i style="width:18.2%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
 
-<section data-i="2" class="s-proof"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="2" class="s-disc"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<div class="glow" style="left:1100px;top:250px;width:800px;height:700px;background:rgba(255,61,139,.14)"></div>
+<div class="hd"><div><span class="kick">Before we dive in</span><h2>Tell us about <em>your videos.</em></h2></div></div>
+<div class="body">
+ <div class="qs">
+  <div class="qq"><b>01</b><p>What videos do you make today, and for which channels?</p></div>
+  <div class="qq"><b>02</b><p>How many a month, and with which tools or teams?</p></div>
+  <div class="qq"><b>03</b><p>What does one finished video cost you, in time and money?</p></div>
+ </div>
+</div>
+<div class="foot"><span class="mono num"><b>03</b> / 11</span><div class="bar"><i style="width:27.3%"></i></div><span class="mono sect">Who we are</span></div><div class="grain"></div></section>
+
+<section data-i="3" class="s-proof"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Brands shipping on OpenDirector</span><h2>A week of production, <em>in a day.</em></h2></div></div>
 <div class="body"><div class="cases c4">
  <div class="cs"><div class="ad"><img src="assets/cheerio-ai.jpg" alt=""></div><img class="bl" src="assets/logos/cheerio.png" alt="Cheerio AI"><b>₹240</b><p>per lead, half the account average</p></div>
@@ -697,9 +718,9 @@ em{font-style:normal;color:var(--pink)}
  <div class="cs"><div class="ad"><img src="assets/mysivi_howareyou.jpg" alt=""></div><span class="mono">MySivi</span><b>200 → 800</b><p>videos a month, same team</p></div>
  <div class="cs"><div class="ad vc"><video data-src="https://storage.googleapis.com/surgegrowth-media/hyperframes/214515f7581f4b88ae16229f6034cb15/output.mp4" poster="assets/ads/oziva.jpg" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div><img class="bl" src="assets/logos/oziva.png" alt="OZiva" style="filter:none;height:34px"><b>0 shoots</b><p>product ads, no studio, no crew</p></div>
 </div></div>
-<div class="foot"><span class="mono num"><b>03</b> / 10</span><div class="bar"><i style="width:30.0%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>04</b> / 11</span><div class="bar"><i style="width:36.4%"></i></div><span class="mono sect">Proof</span></div><div class="grain"></div></section>
 
-<section data-i="3" class="s-price3"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="4" class="s-price3"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="glow" style="left:-150px;top:180px;width:900px;height:500px;background:rgba(255,61,139,.18)"></div>
 <div class="hd"><div><span class="kick">Pricing vs Higgsfield</span><h2>Same models.</h2></div></div>
 <div class="spot"><b>20–74%</b><span>less</span><small>for the exact same model and output</small></div>
@@ -716,9 +737,9 @@ em{font-style:normal;color:var(--pink)}
  </div>
  <div class="scale vc"><video data-src="assets/ads/scale_9x16.mp4" poster="assets/ads/scale_9x16.jpg" muted loop playsinline preload="none"></video><span class="snd">▶ Sound</span></div>
 </div>
-<div class="foot"><span class="mono num"><b>04</b> / 10</span><div class="bar"><i style="width:40.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>05</b> / 11</span><div class="bar"><i style="width:45.5%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="4" class="s-speed2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="5" class="s-speed2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Velocity</span><h2>No queue. <em>Ship in a day.</em></h2></div></div>
 <div class="body">
  <div class="race">
@@ -733,9 +754,9 @@ em{font-style:normal;color:var(--pink)}
   <div class="q"><div class="who"><img src="assets/logos/cargobutler.png" alt="" class="sq"><div><b>Jesse Chow</b><span>Cargo Butler &amp; D'BakerAid</span></div></div><p class="qt">“Editing has been super fast. What took my editor a week now gets done in a day.”</p></div>
  </div>
 </div>
-<div class="foot"><span class="mono num"><b>05</b> / 10</span><div class="bar"><i style="width:50.0%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>06</b> / 11</span><div class="bar"><i style="width:54.5%"></i></div><span class="mono sect">Why OpenDirector</span></div><div class="grain"></div></section>
 
-<section data-i="5" class="s-prod"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="6" class="s-prod"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="glow" style="left:1300px;top:120px;width:620px;height:800px;background:rgba(255,61,139,.16)"></div>
 <div class="hd"><div><span class="kick">The product</span><h2>From idea to finished ad, <em>in one place.</em></h2></div></div>
 <div class="body">
@@ -747,9 +768,9 @@ em{font-style:normal;color:var(--pink)}
  </div>
  <div class="ad vc pv"><video data-src="assets/insp/od_insp_rooftop.mp4" poster="assets/insp/od_insp_rooftop.jpg" muted loop playsinline preload="none"></video><span class="tag"><b>UGC</b> serum, first try</span><span class="snd">▶ Sound</span></div>
 </div>
-<div class="foot"><span class="mono num"><b>06</b> / 10</span><div class="bar"><i style="width:60.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>07</b> / 11</span><div class="bar"><i style="width:63.6%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
-<section data-i="6" class="s-wf2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="7" class="s-wf2"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Workflows</span><h2>Every ad format. <em>Ready to go.</em></h2></div></div>
 <div class="body">
  <div class="wrow w6">
@@ -762,9 +783,9 @@ em{font-style:normal;color:var(--pink)}
  </div>
  <p class="more"><b>+10 more</b>Animated · Lego · Cinematic · Voice-over · B-roll · Trend templates</p>
 </div>
-<div class="foot"><span class="mono num"><b>07</b> / 10</span><div class="bar"><i style="width:70.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>08</b> / 11</span><div class="bar"><i style="width:72.7%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
-<section data-i="7" class="s-comp"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="8" class="s-comp"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Competitor tracking + cloning</span><h2>Every competitor ad. <em>In one place.</em></h2></div></div>
 <div class="body"><div class="two">
  <div class="pane">
@@ -795,9 +816,9 @@ em{font-style:normal;color:var(--pink)}
   <p class="cap mono">Left: Supernova's ad · Right: our clone for MySivi</p>
  </div>
 </div></div>
-<div class="foot"><span class="mono num"><b>08</b> / 10</span><div class="bar"><i style="width:80.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>09</b> / 11</span><div class="bar"><i style="width:81.8%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
-<section data-i="8" class="s-claude"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="9" class="s-claude"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="hd"><div><span class="kick">Editing inside Claude</span><h2>Edit your video <em>by chatting with Claude.</em></h2></div></div>
 <div class="body">
  <div class="steps">
@@ -826,9 +847,9 @@ em{font-style:normal;color:var(--pink)}
   </div>
  </div>
 </div>
-<div class="foot"><span class="mono num"><b>09</b> / 10</span><div class="bar"><i style="width:90.0%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>10</b> / 11</span><div class="bar"><i style="width:90.9%"></i></div><span class="mono sect">The product</span></div><div class="grain"></div></section>
 
-<section data-i="9" class="s-start"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
+<section data-i="10" class="s-start"><div class="gridov"></div><div class="top"><div class="lock"><img src="assets/logos/od-white.png" alt="OpenDirector"></div><span class="mono meta">OpenDirector · For agencies · Dec 2026</span></div>
 <div class="glow" style="left:1250px;top:200px;width:700px;height:700px;background:rgba(255,61,139,.16)"></div>
 <div class="hd"><div><span class="kick">Pricing</span><h2>Start today. <em>Pay only for what you make.</em></h2></div></div>
 <div class="body">
@@ -839,9 +860,9 @@ em{font-style:normal;color:var(--pink)}
   <h3>Your own <em>WhatsApp group.</em></h3>
   <ol><li>We open a group for your team.</li><li>We add your team to OpenDirector.</li><li>Top up and start creating.</li></ol>
  </div>
- <p class="url">opendirector.co</p>
+ <a class="url" href="https://opendirector.co" target="_blank" rel="noopener">opendirector.co ↗</a>
 </div>
-<div class="foot"><span class="mono num"><b>10</b> / 10</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Get started</span></div><div class="grain"></div></section>
+<div class="foot"><span class="mono num"><b>11</b> / 11</span><div class="bar"><i style="width:100.0%"></i></div><span class="mono sect">Get started</span></div><div class="grain"></div></section>
 
 </div>
 <div id="lb"><video controls playsinline></video><span class="x">Esc / click outside to close</span></div>

@@ -623,3 +623,12 @@ em{font-style:normal;color:var(--pink)}
 .s-speed2 .q.tm .qt{display:none}
 .s-speed2 .q.tm .vc{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:190px;margin-top:14px}
 .s-speed2 .q.tm .rk{margin-top:12px}
+/* discovery questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.qq{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:28px;padding:44px 40px;overflow:hidden;display:flex;flex-direction:column}
+.qq::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pink)}
+.qq b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:120px;line-height:1;color:var(--pink)}
+.qq p{font-size:40px;line-height:1.3;font-weight:600;margin-top:auto}
+.on .qq{animation:rise .55s ease both}.on .qq:nth-child(2){animation-delay:.12s}.on .qq:nth-child(3){animation-delay:.24s}
+a.url{color:var(--text);text-decoration:none;cursor:pointer;z-index:10;border-bottom:4px solid var(--pink)}
+a.url:hover{color:var(--pink)}
